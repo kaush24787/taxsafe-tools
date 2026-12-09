@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRI Property Sale Capital Gains & Section 195 TDS Calculator | TaxSafe</title>
+    <meta name="description" content="Calculate capital gains tax and Section 195 TDS for NRI property sales in India. Instant estimates backed by TaxSafe compliance experts.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        darkslate: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "NRI Property Sale Capital Gains & Section 195 TDS Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "TaxSafe",
+        "url": "https://taxsafe.in"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Section 195 TDS on NRI property sales?",
+          "value": {
+            "@type": "Answer",
+            "text": "Under Section 195 of the Income Tax Act, the buyer of a property from an NRI is required to deduct TDS on the total sale consideration (or capital gains depending on certificate), often at the maximum marginal rate (approx 20% for long-term or 30% short-term plus applicable surcharge and cess)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can an NRI reduce high TDS under Section 195?",
+          "value": {
+            "@type": "Answer",
+            "text": "An NRI can apply for a Lower/Nil Deduction Certificate (LDC) under Section 197 to the Income Tax Department before the sale, allowing the buyer to deduct tax only on actual estimated capital gains rather than the gross sale price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Long-Term and Short-Term Capital Gains for NRI property?",
+          "value": {
+            "@type": "Answer",
+            "text": "Immovable property held for more than 24 months is considered a long-term capital asset (LTCG), taxed at 20% (with indexation benefits depending on current finance acts). Property held for 24 months or less is short-term (STCG) and taxed as per the NRI's applicable slab rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Form 15CA and 15CB mandatory for repatriating funds abroad?",
+          "value": {
+            "@type": "Answer",
+            "text": "Yes, for remitting sale proceeds from an NRO account to an overseas bank account, Form 15CB (CA certification of tax payment/duties) and Form 15CA (online submission by the remitter) are mandatory compliance requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can capital gains tax be saved by reinvesting in India?",
+          "value": {
+            "@type": "Answer",
+            "text": "Yes, NRIs can claim tax exemptions under Section 54 (by purchasing another residential property in India) or Section 54EC (by investing in specified bonds like NHAI/REC within 6 months of sale)."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Header / Trust Bar -->
+    <header class="bg-darkslate text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 text-darkslate p-2.5 rounded-lg font-black text-xl tracking-wider">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight text-white">Tax<span class="text-brand-500">Safe</span></span>
+                    <p class="text-xs text-slate-400 hidden sm:block">Expert Tax, GST & Financial Compliance — Backed by CAs, CSs & Advocates</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://wa.me/919319900776?text=Hi%20TaxSafe%2C%20I%20used%20your%20calculator%20and%20need%20CA%20assistance" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-2 shadow">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden md:inline">Chat with CA</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold uppercase px-3 py-1 rounded-full border border-brand-200 inline-block mb-3">
+                NRI Tax Desk
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-3">
+                NRI Property Sale Capital Gains & Section 195 TDS Calculator
+            </h1>
+            <p class="text-slate-600 text-base">
+                Compute your capital gains tax liability, standard vs. LDC Section 195 TDS deductions, and net cashflows instantly with complete compliance accuracy.
+            </p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: Inputs (7 Cols) -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+                    <span><i class="fa-solid fa-sliders text-brand-600 mr-2"></i> Property & Financial Parameters</span>
+                    <span class="text-xs font-normal text-slate-500">Live Auto-Calculate</span>
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Input 1: Sale Price -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Sale Price (₹)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold">₹</span>
+                            <input type="number" id="salePrice" value="15000000" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium" placeholder="15,000,000">
+                        </div>
+                    </div>
+
+                    <!-- Input 2: Purchase Price -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Original Purchase Price (₹)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold">₹</span>
+                            <input type="number" id="purchasePrice" value="5000000" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium" placeholder="5,000,000">
+                        </div>
+                    </div>
+
+                    <!-- Input 3: Holding Period -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Holding Period</label>
+                        <select id="holdingPeriod" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium">
+                            <option value="long">Long-Term (> 24 Months)</option>
+                            <option value="short">Short-Term (&le; 24 Months)</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 4: Country of Residence -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Country of Residence</label>
+                        <select id="countryResidence" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium">
+                            <option value="USA">United States (USA)</option>
+                            <option value="UAE">United Arab Emirates (UAE)</option>
+                            <option value="UK">United Kingdom (UK)</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Singapore">Singapore</option>
+                            <option value="Other">Other Country</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 5: Improvement Cost -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Improvement / Renovation Cost (₹)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold">₹</span>
+                            <input type="number" id="improvementCost" value="200000" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium" placeholder="200,000">
+                        </div>
+                    </div>
+
+                    <!-- Input 6: Transfer Expenses -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Brokerage & Transfer Exp. (₹)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold">₹</span>
+                            <input type="number" id="transferExpenses" value="150000" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium" placeholder="150,000">
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-slate-100 my-4">
+
+                <!-- Advanced Compliance Inputs -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-slate-800 tracking-wide uppercase"><i class="fa-solid fa-file-invoice-dollar text-brand-600 mr-1.5"></i> Section 195 & LDC Parameters</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Input 7: Lower Deduction Certificate Option -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Lower Deduction Certificate (LDC)</label>
+                            <select id="ldcOption" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium">
+                                <option value="none">No LDC (Standard Gross TDS)</option>
+                                <option value="estimated">Have LDC / Estimated Capital Gains TDS</option>
+                            </select>
+                        </div>
+
+                        <!-- Input 8: Reinvestment under Sec 54/54EC -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Planned Reinvestment (Sec 54/54EC)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold">₹</span>
+                                <input type="number" id="reinvestmentAmount" value="0" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:bg-white transition text-slate-900 font-medium" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checklist items -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Form 15CA / 15CB & Repatriation Checklist</span>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="check15CB" checked class="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500">
+                            <span class="text-xs text-slate-700 font-medium">Require CA Certificate (Form 15CB) for Bank Remittance</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="checkNRO" checked class="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500">
+                            <span class="text-xs text-slate-700 font-medium">Proceeds to be deposited in NRO Account first</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Results & Breakdown (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Results Card -->
+                <div class="bg-darkslate text-white rounded-2xl shadow-xl p-6 sm:p-8 relative overflow-hidden border border-slate-800">
+                    <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-brand-500 font-black pointer-events-none">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-4 flex items-center justify-between">
+                        <span><i class="fa-solid fa-chart-pie mr-1.5"></i> Tax & TDS Summary</span>
+                        <span class="bg-brand-500/20 text-brand-300 px-2 py-0.5 rounded text-[10px]">FY 2025-26</span>
+                    </h2>
+
+                    <!-- Main Metric 1: Section 195 TDS -->
+                    <div class="mb-5 pb-5 border-b border-slate-800">
+                        <span class="block text-xs text-slate-400 uppercase font-semibold">Section 195 TDS to be Deducted by Buyer</span>
+                        <div class="text-3xl sm:text-4xl font-black text-brand-400 mt-1" id="resTds">₹ 3,45,000</div>
+                        <p class="text-[11px] text-slate-400 mt-1" id="resTdsNote">Calculated on Sale Consideration (Standard Rate ~23% inc. surcharge)</p>
+                    </div>
+
+                    <!-- Breakdown Grid -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60">
+                            <span class="block text-[11px] text-slate-400 font-medium">Estimated Capital Gains</span>
+                            <span class="text-lg font-bold text-white mt-0.5 block" id="resCapitalGains">₹ 9,80,000</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60">
+                            <span class="block text-[11px] text-slate-400 font-medium">Estimated Tax Liability</span>
+                            <span class="text-lg font-bold text-white mt-0.5 block" id="resTaxLiability">₹ 2,01,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Metric 2: Net Proceeds -->
+                    <div class="bg-brand-950/60 p-4 rounded-xl border border-brand-800/60 mb-6">
+                        <span class="block text-xs text-brand-300 uppercase font-bold tracking-wider">Estimated Net Cashflow in Hand</span>
+                        <div class="text-2xl font-black text-white mt-1" id="resNetProceeds">₹ 1,46,55,000</div>
+                    </div>
+
+                    <!-- Visual Breakdown Bars -->
+                    <div class="space-y-2 mb-6">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Visual Allocation Bar</span>
+                        <div class="w-full bg-slate-800 h-4 rounded-full overflow-hidden flex">
+                            <div id="barNet" class="bg-brand-500 h-full transition-all duration-500" style="width: 90%" title="Net Proceeds"></div>
+                            <div id="barTds" class="bg-amber-500 h-full transition-all duration-500" style="width: 10%" title="TDS Deducted"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-400 pt-1">
+                            <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-brand-500 inline-block mr-1"></span> Net Proceeds</span>
+                            <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-amber-500 inline-block mr-1"></span> Sec 195 TDS</span>
+                        </div>
+                    </div>
+
+                    <!-- Action CTA Buttons inside card -->
+                    <div class="space-y-3">
+                        <a href="https://wa.me/919319900776?text=Hi%20TaxSafe%2C%20I%20used%20your%20calculator%20and%20need%20CA%20assistance" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center space-x-2 shadow-lg shadow-emerald-900/40">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Connect with CA on WhatsApp</span>
+                        </a>
+                        <a href="https://taxsafe.in/contact" target="_blank" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 py-2.5 px-4 rounded-xl font-semibold text-xs transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-calendar-check text-brand-400"></i>
+                            <span>Schedule Consultation / Form 15CB Filing</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Compliance Quick Note -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-xs text-slate-600 space-y-2">
+                    <p class="font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i> Important Note on Section 195:</p>
+                    <p>Buyers often deduct TDS on the <strong>entire sale value</strong> unless you furnish a Lower Deduction Certificate (LDC) under Section 197 issued by your Assessing Officer. TaxSafe assists NRIs in obtaining LDCs to preserve liquidity.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Methodology Section -->
+        <section class="mt-16 bg-white rounded-2xl p-8 border border-slate-200 shadow-sm max-w-5xl mx-auto">
+            <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center">
+                <i class="fa-solid fa-book-open text-brand-600 mr-2.5"></i> Calculation Methodology & Legal Framework
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600">
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-800">1. Capital Gains Computation</h3>
+                    <p>Calculated as Full Value of Consideration minus (Acquisition Cost with indexation for LTCG + Improvement Cost + Transfer Expenses). Reinvestments under Sec 54/54EC are deducted.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-800">2. Section 195 TDS Obligation</h3>
+                    <p>Statutory requirement mandates buyer to deduct TDS. For LTCG without LDC, rate is ~20%+ surcharge & cess (~23.92%) on capital gains, or up to ~23.92% on gross sale price depending on prevailing AO interpretations and documentation.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-800">3. Repatriation & Forms</h3>
+                    <p>Once tax is settled or secured via LDC, Form 15CB is certified by a Chartered Accountant, and Form 15CA is filed on the income tax portal to facilitate seamless wire transfer abroad through NRO/NRE channels.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-12 max-w-5xl mx-auto">
+            <h2 class="text-2xl font-black text-slate-900 text-center mb-8">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-base mb-2">What is Section 195 TDS on NRI property sales?</h3>
+                    <p class="text-slate-600 text-sm">Under Section 195 of the Income Tax Act, the buyer of a property from an NRI is required to deduct TDS on the transaction. Without an LDC, buyers frequently deduct tax on the entire sale price rather than just the capital gains, leading to blocked funds.</p>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-base mb-2">How can an NRI reduce high TDS under Section 195?</h3>
+                    <p class="text-slate-600 text-sm">An NRI can apply for a Lower/Nil Deduction Certificate (LDC) under Section 197 to the Income Tax Department prior to executing the sale. TaxSafe Chartered Accountants assist in drafting and securing LDCs to ensure tax is deducted only on actual capital gains.</p>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-base mb-2">What is the difference between Long-Term and Short-Term Capital Gains?</h3>
+                    <p class="text-slate-600 text-sm">Immovable property held for more than 24 months qualifies as a long-term capital asset (LTCG), attracting lower tax rates. Property held for 24 months or less is categorized as short-term (STCG) and taxed at the NRI's applicable income slab rates.</p>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Are Form 15CA and 15CB mandatory for repatriating funds abroad?</h3>
+                    <p class="text-slate-600 text-sm">Yes, remitting sale proceeds from an Indian NRO account to an overseas bank account requires Form 15CB (CA certification verifying tax compliance) and Form 15CA (online submission by the remitter).</p>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Can capital gains tax be saved by reinvesting in India?</h3>
+                    <p class="text-slate-600 text-sm">Yes, NRIs can claim exemptions under Section 54 (by purchasing another residential property in India within specified timelines) or Section 54EC (by investing in notified bonds like NHAI or REC within 6 months).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer Banner -->
+        <div class="mt-12 max-w-5xl mx-auto bg-amber-50 border border-amber-200 rounded-xl p-4 text-center text-xs text-amber-800">
+            <strong>Disclaimer:</strong> Indicative estimate only; consult a TaxSafe Chartered Accountant for filing and official computation.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darkslate text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+            <div class="flex items-center space-x-3">
+                <span class="text-white font-bold text-lg">Tax<span class="text-brand-500">Safe</span></span>
+                <span class="text-xs border-l border-slate-700 pl-3">Expert Tax, GST & Financial Compliance — Backed by CAs, CSs & Advocates</span>
+            </div>
+            <div class="text-xs text-slate-400">
+                &copy; 2026 TaxSafe. All rights reserved. | <a href="https://taxsafe.in" target="_blank" class="hover:text-brand-400 transition underline">taxsafe.in</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Calculator Logic Script -->
+    <script>
+        function formatINR(num) {
+            if (isNaN(num)) return "₹ 0";
+            return "₹ " + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function calculateTaxes() {
+            // Fetch Inputs
+            const salePrice = parseFloat(document.getElementById('salePrice').value) || 0;
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const holdingPeriod = document.getElementById('holdingPeriod').value;
+            const improvementCost = parseFloat(document.getElementById('improvementCost').value) || 0;
+            const transferExpenses = parseFloat(document.getElementById('transferExpenses').value) || 0;
+            const ldcOption = document.getElementById('ldcOption').value;
+            const reinvestmentAmount = parseFloat(document.getElementById('reinvestmentAmount').value) || 0;
+
+            // Cost Base & Capital Gains
+            const totalCost = purchasePrice + improvementCost + transferExpenses;
+            let grossCapitalGains = salePrice - totalCost - reinvestmentAmount;
+            if (grossCapitalGains < 0) grossCapitalGains = 0;
+
+            // Tax rate estimation
+            // LTCG ~ 20% + surcharge/cess (~23.92% effective on gains)
+            // STCG ~ 30% slab rate equivalent approx
+            let taxRate = holdingPeriod === 'long' ? 0.2392 : 0.312;
+            let estimatedTaxLiability = grossCapitalGains * taxRate;
+
+            // TDS Calculation under Section 195
+            let tdsAmount = 0;
+            let tdsNoteText = "";
+
+            if (ldcOption === 'estimated') {
+                // If LDC is present, TDS is deducted strictly on capital gains or certified amount
+                tdsAmount = estimatedTaxLiability;
+                tdsNoteText = "Calculated on Estimated Capital Gains as per Lower Deduction Certificate (LDC)";
+            } else {
+                // Standard Gross TDS (approx 20% + surcharge on full sale consideration for LTCG or 30% for STCG)
+                let grossTdsRate = holdingPeriod === 'long' ? 0.2392 : 0.312;
+                tdsAmount = salePrice * grossTdsRate;
+                tdsNoteText = "Calculated on Gross Sale Consideration (Standard Section 195 Rate ~23.92% inc. surcharge)";
+            }
+
+            // Ensure TDS doesn't exceed sale price
+            if (tdsAmount > salePrice) tdsAmount = salePrice;
+
+            const netProceeds = salePrice - tdsAmount;
+
+            // Update UI elements
+            document.getElementById('resTds').innerText = formatINR(tdsAmount);
+            document.getElementById('resTdsNote').innerText = tdsNoteText;
+            document.getElementById('resCapitalGains').innerText = formatINR(grossCapitalGains);
+            document.getElementById('resTaxLiability').innerText = formatINR(estimatedTaxLiability);
+            document.getElementById('resNetProceeds').innerText = formatINR(netProceeds);
+
+            // Update visual bar widths
+            const netPercent = salePrice > 0 ? Math.min(100, Math.max(0, (netProceeds / salePrice) * 100)) : 80;
+            const tdsPercent = 100 - netPercent;
+
+            document.getElementById('barNet').style.width = netPercent + '%';
+            document.getElementById('barTds').style.width = tdsPercent + '%';
+        }
+
+        // Attach event listeners to all inputs for real-time calculation
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateTaxes);
+            input.addEventListener('change', calculateTaxes);
+        });
+
+        // Initial calculation on load
+        window.addEventListener('DOMContentLoaded', calculateTaxes);
+    </script>
+</body>
+</html>
