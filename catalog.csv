@@ -1,5 +1,5 @@
 date,geo,slug,tool_title,target_audience,live_url,status
-2026-12-10,india,old-vs-new-tax-regime-calculator,Old vs New Income Tax Regime Calculator (India FY 2026-27),"Salaried individuals, freelancers, and pensioners in India comparing tax regimens",,queued
+2026-12-10,india,old-vs-new-tax-regime-calculator,Old vs New Income Tax Regime Calculator (India FY 2026-27),"Salaried individuals, freelancers, and pensioners in India comparing tax regimens",https://tools.taxsafe.in/india/old-vs-new-tax-regime-calculator/,live
 2026-12-10,india,section-44ada-freelancer-tax-calculator,Section 44ADA Freelancer & Consultant Tax Savings Calculator,"Indian freelancers and consultants under presumptive taxation",,queued
 2026-12-10,india,pvt-ltd-vs-llp-cost-tax-comparator,Pvt Ltd vs LLP vs Proprietorship Tax & Compliance Comparator,"Indian entrepreneurs choosing business structure",,queued
 2026-12-10,india,gst-lut-export-refund-calculator,GST Zero-Rated Export & LUT Refund Calculator,"Indian exporters and GST-registered businesses",,queued
@@ -9,7 +9,7 @@ date,geo,slug,tool_title,target_audience,live_url,status
 2026-12-10,india,gst-late-fee-interest-penalty-calculator,GST Late Fee, Interest & Penalty Estimator,"Indian GST-registered businesses with late filings",,queued
 2026-12-10,india,advance-tax-installment-calculator-india,Advance Tax & Section 234B/234C Interest Calculator,"Indian taxpayers with advance tax obligations",,queued
 2026-12-10,india,hra-and-salary-restructuring-optimizer,Salaried CTC & HRA Tax-Saving Optimizer,"Indian salaried employees optimizing tax structure",,queued
-2026-12-10,global,nri-property-capital-gains-tds-calculator,NRI Property Sale Capital Gains & Section 195 TDS Calculator,"NRIs selling Indian property",,queued
+2026-12-10,global,nri-property-capital-gains-tds-calculator,NRI Property Sale Capital Gains & Section 195 TDS Calculator,"NRIs selling Indian property",https://tools.taxsafe.in/global/nri-property-capital-gains-tds-calculator/,live
 2026-12-10,global,us-uk-uae-india-dtaa-tax-relief-calculator,US, UK & UAE to India DTAA Tax Relief Estimator,"NRIs in US, UK, UAE claiming DTAA benefits",,queued
 2026-12-10,global,nri-repatriation-form-15ca-15cb-planner,NRI Fund Repatriation & Form 15CA/15CB Cost Planner,"NRIs repatriating funds from India",,queued
 2026-12-10,global,foreign-subsidiary-india-setup-calculator,Foreign Company India Subsidiary & GCC Setup Cost Calculator,"Foreign companies setting up in India",,queued
