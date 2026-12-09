@@ -1,8 +1,8 @@
 # TaxSafe Tools Hub
 
-https://tools.taxsafe.in/
-https://tools.taxsafe.in/india/old-vs-new-tax-regime-calculator/
-https://tools.taxsafe.in/global/nri-property-capital-gains-tds-calculator/
+https://taxsafe.in/
+https://taxsafe.in/tools/india/old-vs-new-tax-regime-calculator/
+https://taxsafe.in/tools/global/nri-property-capital-gains-tds-calculator/
 
 ## TaxSafe — Expert Tax, GST & Financial Compliance
 
