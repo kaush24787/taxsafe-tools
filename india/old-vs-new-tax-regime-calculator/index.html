@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old vs New Income Tax Regime Calculator (India FY 2026-27)</title>
+    <!-- Tailwind CSS for modern styling and responsiveness -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        taxsafe: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for clean iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- JSON-LD Schema: SoftwareApplication & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "TaxSafe India FY 2026-27 Income Tax Calculator",
+          "operatingSystem": "All",
+          "applicationCategory": "FinanceApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "description": "Compare Old and New Income Tax Regimes for FY 2026-27 instantly with comprehensive deductions, rebates, and surcharges."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which regime is better for FY 2026-27?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The New Regime generally offers lower tax rates and a higher standard deduction (Rs 75,000), making it ideal for those with total deductions under Rs 2.5 Lakh to Rs 3 Lakh. The Old Regime is beneficial if you claim substantial deductions under Section 80C, 80D, HRA, and Home Loan Interest."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the Standard Deduction for FY 2026-27?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Standard Deduction is Rs 75,000 for salaried individuals and pensioners under both the Old and New Tax Regimes for FY 2026-27."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I switch between Old and New Tax Regimes every year?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Salaried individuals and pensioners can choose between the Old and New regimes every financial year while filing their Income Tax Return (ITR). However, individuals with business/professional income have limited options to switch."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Rebate under Section 87A available in both regimes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, Section 87A rebate is available under both regimes, but the income threshold and maximum rebate amounts differ as per the latest Finance Act provisions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can TaxSafe help me with tax filing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "TaxSafe provides expert CA, CS, and advocate-backed assistance for tax planning, GST compliance, and smooth ITR filing to ensure maximum savings and 100% regulatory compliance."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Header & Brand -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-taxsafe-600 text-white p-2.5 rounded-xl font-bold text-xl tracking-wider flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2">
+                        TaxSafe <span class="text-xs uppercase bg-taxsafe-100 text-taxsafe-800 px-2 py-0.5 rounded-full font-semibold border border-taxsafe-200">FY 2026-27</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium">Expert Tax, GST & Financial Compliance — Backed by CAs, CSs & Advocates</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/919319900776?text=Hi%20TaxSafe%2C%20I%20used%20your%20calculator%20and%20need%20CA%20assistance" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Chat with CA
+                </a>
+                <a href="https://taxsafe.in/contact" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow transition-all">
+                    <i class="fa-solid fa-headset"></i> Expert Consult
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Page Intro -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Old vs New Income Tax Regime Calculator</h2>
+            <p class="mt-3 text-base text-slate-600">Instantly evaluate your tax liability for Financial Year 2026-27 (Assessment Year 2027-28) and find out which regime puts more money back in your pocket.</p>
+        </div>
+
+        <!-- Calculator Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: 8+ Real Tax Inputs (7 Cols) -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-taxsafe-600"></i> Enter Income & Deductions
+                    </h3>
+                    <button type="button" id="resetBtn" class="text-xs text-slate-500 hover:text-taxsafe-600 font-medium flex items-center gap-1 transition-colors">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Defaults
+                    </button>
+                </div>
+
+                <form id="taxForm" class="space-y-5">
+                    <!-- 1. Gross Salary -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1" for="grossSalary">Gross Salary / Income from Salary <span class="text-slate-400 font-normal">(₹)</span></label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                            <input type="number" id="grossSalary" value="1500000" min="0" step="10000" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm font-semibold">
+                        </div>
+                    </div>
+
+                    <!-- 2. Standard Deduction (Auto-filled / Informational) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-sm font-semibold text-slate-700" for="stdDeduction">Standard Deduction <span class="text-slate-400 font-normal">(₹)</span></label>
+                            <span class="text-xs text-taxsafe-700 font-medium bg-taxsafe-50 px-2 py-0.5 rounded border border-taxsafe-200">Fixed ₹75,000 for FY 2026-27</span>
+                        </div>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                            <input type="number" id="stdDeduction" value="75000" readonly class="block w-full pl-8 pr-4 py-2.5 bg-slate-100 border border-slate-300 rounded-lg text-slate-600 sm:text-sm font-semibold cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                        <!-- 3. HRA Exemption (Old Regime Only) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1" for="hra">HRA Exemption <span class="text-xs text-slate-500 font-normal">(Old)</span></label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                                <input type="number" id="hra" value="120000" min="0" step="5000" class="block w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <!-- 4. Section 80C (Old Regime Only) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1" for="sec80c">Sec 80C <span class="text-xs text-slate-500 font-normal">(Max ₹1.5L)</span></label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                                <input type="number" id="sec80c" value="150000" min="0" max="150000" step="5000" class="block w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <!-- 5. Section 80D (Old Regime Only) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1" for="sec80d">Sec 80D <span class="text-xs text-slate-500 font-normal">(Health Ins.)</span></label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                                <input type="number" id="sec80d" value="25000" min="0" step="5000" class="block w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <!-- 6. NPS 80CCD(1B) (Old Regime Only) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1" for="nps80ccd">NPS 80CCD(1B) <span class="text-xs text-slate-500 font-normal">(Max ₹50k)</span></label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                                <input type="number" id="nps80ccd" value="50000" min="0" max="50000" step="5000" class="block w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <!-- 7. Home Loan Interest Sec 24 (Old Regime Only) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1" for="homeLoanInterest">Home Loan Interest <span class="text-xs text-slate-500 font-normal">(Max ₹2L)</span></label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                                <input type="number" id="homeLoanInterest" value="0" min="0" max="200000" step="10000" class="block w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <!-- 8. Other Income (Both Regimes) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1" for="otherIncome">Other Income <span class="text-xs text-slate-500 font-normal">(Interest, Rent etc)</span></label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">₹</div>
+                                <input type="number" id="otherIncome" value="50000" min="0" step="5000" class="block w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:ring-2 focus:ring-taxsafe-500 focus:border-taxsafe-500 sm:text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Column: Results & Side-by-Side Comparison (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Summary Card -->
+                <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-slate-800 opacity-30 text-9xl pointer-events-none">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span class="text-xs uppercase font-bold tracking-widest text-taxsafe-400 bg-taxsafe-950/80 px-2.5 py-1 rounded-md border border-taxsafe-800">FY 2026-27 Outcome</span>
+                        
+                        <div class="mt-4">
+                            <h4 id="recommendationTitle" class="text-xl sm:text-2xl font-black text-white">New Regime is Better</h4>
+                            <p id="recommendationDesc" class="text-sm text-slate-300 mt-1">You save <span id="savingsAmountText" class="font-bold text-taxsafe-400">₹0</span> by choosing the New Tax Regime.</p>
+                        </div>
+
+                        <!-- Side-by-Side Tax Comparison Grid -->
+                        <div class="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-800">
+                            <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60">
+                                <span class="text-xs text-slate-400 uppercase font-semibold">Old Regime Tax</span>
+                                <div id="oldTaxTotal" class="text-xl sm:text-2xl font-black text-white mt-1">₹0</div>
+                                <div class="text-[11px] text-slate-400 mt-1">Effective: <span id="oldEffectiveRate">0%</span></div>
+                            </div>
+                            <div class="bg-taxsafe-950/60 p-4 rounded-xl border border-taxsafe-700/50 relative">
+                                <div class="absolute top-2 right-2 text-taxsafe-400 text-xs"><i class="fa-solid fa-star"></i></div>
+                                <span class="text-xs text-taxsafe-300 uppercase font-semibold">New Regime Tax</span>
+                                <div id="newTaxTotal" class="text-xl sm:text-2xl font-black text-taxsafe-400 mt-1">₹0</div>
+                                <div class="text-[11px] text-slate-300 mt-1">Effective: <span id="newEffectiveRate">0%</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Tax Saved Bar Chart Visual -->
+                        <div class="mt-6">
+                            <div class="flex justify-between text-xs text-slate-300 mb-1 font-medium">
+                                <span>Tax Comparison Breakdown</span>
+                                <span id="chartDiffText">Difference: ₹0</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <div class="flex justify-between text-[11px] text-slate-400 mb-0.5">
+                                        <span>Old Regime</span>
+                                        <span id="chartOldVal">₹0</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                                        <div id="barOld" class="bg-amber-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] text-slate-400 mb-0.5">
+                                        <span>New Regime</span>
+                                        <span id="chartNewVal">₹0</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                                        <div id="barNew" class="bg-taxsafe-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown Toggle / Accordion -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-taxsafe-600"></i> Detailed Calculation Breakdown
+                    </h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Gross Total Income</span>
+                            <span id="resGrossTotal" class="font-semibold text-slate-900">₹0</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Total Deductions (Old)</span>
+                            <span id="resOldDeductions" class="font-semibold text-slate-900">₹0</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Taxable Income (Old)</span>
+                            <span id="resOldTaxable" class="font-semibold text-slate-900">₹0</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Taxable Income (New)</span>
+                            <span id="resNewTaxable" class="font-semibold text-slate-900">₹0</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Health & Education Cess (4%)</span>
+                            <span id="resCess" class="font-semibold text-slate-900">Included</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTAs -->
+                <div class="bg-gradient-to-br from-taxsafe-900 to-taxsafe-950 rounded-2xl shadow-md p-6 text-white text-center space-y-4 border border-taxsafe-800">
+                    <h4 class="text-lg font-bold">Need help filing or tax planning?</h4>
+                    <p class="text-xs text-taxsafe-100">Let TaxSafe's expert CAs and Advocates handle your ITR filing with zero hassle and maximum accuracy.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a href="https://wa.me/919319900776?text=Hi%20TaxSafe%2C%20I%20used%20your%20calculator%20and%20need%20CA%20assistance" target="_blank" rel="noopener noreferrer" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp CA
+                        </a>
+                        <a href="mailto:madhuri@taxsafe.in" class="flex-1 bg-white hover:bg-slate-100 text-slate-900 font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow transition-all">
+                            <i class="fa-solid fa-envelope text-taxsafe-700"></i> Email Us
+                        </a>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://taxsafe.in/contact" target="_blank" rel="noopener noreferrer" class="text-xs text-taxsafe-300 hover:text-white underline font-medium">Or visit our consultation portal &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Methodology Section -->
+        <section class="mt-16 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+            <h3 class="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-taxsafe-600"></i> Methodology & Tax Slabs for FY 2026-27 (AY 2027-28)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-slate-600 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-2 text-base">New Tax Regime Slabs</h4>
+                    <p class="mb-3">The New Tax Regime is the default regime under current income tax laws with revised slab rates and enhanced standard deduction of ₹75,000:</p>
+                    <ul class="list-disc pl-5 space-y-1 font-medium text-slate-700">
+                        <li>Up to ₹3,000,000: Nil</li>
+                        <li>₹3,00,001 to ₹7,00,000: 5% (Subject to Rebate u/s 87A)</li>
+                        <li>₹7,00,001 to ₹10,00,000: 10%</li>
+                        <li>₹10,00,001 to ₹12,00,000: 15%</li>
+                        <li>₹12,00,001 to ₹15,00,000: 20%</li>
+                        <li>Above ₹15,00,000: 30%</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-2 text-base">Old Tax Regime Slabs</h4>
+                    <p class="mb-3">The Old Tax Regime retains traditional deductions (80C, 80D, HRA, Home Loan Interest) along with standard deduction of ₹75,000:</p>
+                    <ul class="list-disc pl-5 space-y-1 font-medium text-slate-700">
+                        <li>Up to ₹2,50,000: Nil</li>
+                        <li>₹2,50,001 to ₹5,00,000: 5%</li>
+                        <li>₹5,00,001 to ₹10,00,000: 20%</li>
+                        <li>Above ₹10,00,000: 30%</li>
+                    </ul>
+                    <p class="mt-3 text-xs text-slate-500">*Note: Rebate under Section 87A applies to eligible income levels under both regimes. Health & Education Cess of 4% is added to the calculated tax.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buyer FAQs -->
+        <section class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+            <h3 class="text-xl font-black text-slate-900 mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-circle-question text-taxsafe-600"></i> Frequently Asked Questions (FAQs)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <h4 class="font-bold text-slate-900 text-base">1. Which regime is better for FY 2026-27?</h4>
+                    <p class="text-sm text-slate-600">The New Regime generally benefits those with total deductions under ₹2.5L - ₹3L due to lower slab rates. If you have substantial home loan interest, HRA, and 80C investments, the Old Regime may save you more.</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-slate-900 text-base">2. What is the Standard Deduction for FY 2026-27?</h4>
+                    <p class="text-sm text-slate-600">The Standard Deduction is ₹75,000 for salaried individuals and pensioners under both the Old and New Tax Regimes for FY 2026-27.</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-slate-900 text-base">3. Can I switch between Old and New Tax Regimes every year?</h4>
+                    <p class="text-sm text-slate-600">Salaried individuals can choose between the Old and New regimes every financial year while filing their ITR. Those with business or professional income have stricter conditions for switching.</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-slate-900 text-base">4. Is Rebate under Section 87A available in both regimes?</h4>
+                    <p class="text-sm text-slate-600">Yes, Section 87A rebate is available under both regimes to eliminate tax liability for lower and middle-income brackets, though thresholds differ.</p>
+                </div>
+                <div class="space-y-2 md:col-span-2">
+                    <h4 class="font-bold text-slate-900 text-base">5. How can TaxSafe help me with tax filing?</h4>
+                    <p class="text-sm text-slate-600">TaxSafe provides expert CA, CS, and advocate-backed assistance for tax planning, GST compliance, and smooth ITR filing to ensure maximum savings and 100% regulatory compliance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer Banner -->
+        <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4 text-center text-xs text-amber-800 font-medium">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Disclaimer: Indicative estimate only; consult a TaxSafe Chartered Accountant for filing.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div>
+                &copy; 2026 <a href="https://taxsafe.in" target="_blank" rel="noopener noreferrer" class="text-white hover:underline font-semibold">TaxSafe</a>. All rights reserved.
+            </div>
+            <div class="flex items-center space-x-6 text-xs">
+                <a href="https://taxsafe.in/contact" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Contact CA</a>
+                <a href="https://wa.me/919319900776?text=Hi%20TaxSafe%2C%20I%20need%20tax%20assistance" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp Support</a>
+                <a href="mailto:madhuri@taxsafe.in" class="hover:text-white transition-colors">madhuri@taxsafe.in</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Live Recalculation & Calculations Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('taxForm');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Input Elements
+            const grossSalaryInput = document.getElementById('grossSalary');
+            const stdDeductionInput = document.getElementById('stdDeduction');
+            const hraInput = document.getElementById('hra');
+            const sec80cInput = document.getElementById('sec80c');
+            const sec80dInput = document.getElementById('sec80d');
+            const nps80ccdInput = document.getElementById('nps80ccd');
+            const homeLoanInterestInput = document.getElementById('homeLoanInterest');
+            const otherIncomeInput = document.getElementById('otherIncome');
+
+            // Output Elements
+            const recommendationTitle = document.getElementById('recommendationTitle');
+            const recommendationDesc = document.getElementById('recommendationDesc');
+            const savingsAmountText = document.getElementById('savingsAmountText');
+            const oldTaxTotal = document.getElementById('oldTaxTotal');
+            const newTaxTotal = document.getElementById('newTaxTotal');
+            const oldEffectiveRate = document.getElementById('oldEffectiveRate');
+            const newEffectiveRate = document.getElementById('newEffectiveRate');
+            
+            const chartDiffText = document.getElementById('chartDiffText');
+            const chartOldVal = document.getElementById('chartOldVal');
+            const chartNewVal = document.getElementById('chartNewVal');
+            const barOld = document.getElementById('barOld');
+            const barNew = document.getElementById('barNew');
+
+            const resGrossTotal = document.getElementById('resGrossTotal');
+            const resOldDeductions = document.getElementById('resOldDeductions');
+            const resOldTaxable = document.getElementById('resOldTaxable');
+            const resNewTaxable = document.getElementById('resNewTaxable');
+
+            function formatINR(amount) {
+                return '₹' + Math.round(amount).toLocaleString('en-IN');
+            }
+
+            function calculateTaxOld(taxableIncome) {
+                if (taxableIncome <= 250000) return 0;
+                let tax = 0;
+                if (taxableIncome <= 500000) {
+                    tax = (taxableIncome - 250000) * 0.05;
+                } else if (taxableIncome <= 1000000) {
+                    tax = 12500 + (taxableIncome - 500000) * 0.20;
+                } else {
+                    tax = 112500 + (taxableIncome - 1000000) * 0.30;
+                }
+                // Rebate u/s 87A for Old Regime (up to 12,500 if taxable income <= 5,00,000)
+                if (taxableIncome <= 500000) {
+                    tax = Math.max(0, tax - 12500);
+                }
+                return tax;
+            }
+
+            function calculateTaxNew(taxableIncome) {
+                // FY 2026-27 New Tax Regime Slabs
+                if (taxableIncome <= 300000) return 0;
+                let tax = 0;
+                if (taxableIncome <= 700000) {
+                    tax = (taxableIncome - 300000) * 0.05;
+                } else if (taxableIncome <= 1000000) {
+                    tax = 20000 + (taxableIncome - 700000) * 0.10;
+                } else if (taxableIncome <= 1200000) {
+                    tax = 50000 + (taxableIncome - 1000000) * 0.15;
+                } else if (taxableIncome <= 1500000) {
+                    tax = 80000 + (taxableIncome - 1200000) * 0.20;
+                } else {
+                    tax = 140000 + (taxableIncome - 1500000) * 0.30;
+                }
+                // Rebate u/s 87A for New Regime (up to 25,000 if taxable income <= 7,00,000)
+                if (taxableIncome <= 700000) {
+                    tax = Math.max(0, tax - 25000);
+                }
+                return tax;
+            }
+
+            function computeTaxes() {
+                const grossSalary = parseFloat(grossSalaryInput.value) || 0;
+                const stdDeduction = parseFloat(stdDeductionInput.value) || 75000;
+                const hra = parseFloat(hraInput.value) || 0;
+                const sec80c = Math.min(150000, parseFloat(sec80cInput.value) || 0);
+                const sec80d = parseFloat(sec80dInput.value) || 0;
+                const nps80ccd = Math.min(50000, parseFloat(nps80ccdInput.value) || 0);
+                const homeLoanInterest = Math.min(200000, parseFloat(homeLoanInterestInput.value) || 0);
+                const otherIncome = parseFloat(otherIncomeInput.value) || 0;
+
+                const grossTotalIncome = grossSalary + otherIncome;
+
+                // Old Regime Calculations
+                const totalOldDeductions = stdDeduction + hra + sec80c + sec80d + nps80ccd + homeLoanInterest;
+                const taxableIncomeOld = Math.max(0, grossTotalIncome - totalOldDeductions);
+                let taxOld = calculateTaxOld(taxableIncomeOld);
+                let cessOld = taxOld * 0.04;
+                let finalTaxOld = taxOld + cessOld;
+
+                // New Regime Calculations (Only Standard Deduction allowed)
+                const totalNewDeductions = stdDeduction;
+                const taxableIncomeNew = Math.max(0, grossTotalIncome - totalNewDeductions);
+                let taxNew = calculateTaxNew(taxableIncomeNew);
+                let cessNew = taxNew * 0.04;
+                let finalTaxNew = taxNew + cessNew;
+
+                // Display Results
+                oldTaxTotal.textContent = formatINR(finalTaxOld);
+                newTaxTotal.textContent = formatINR(finalTaxNew);
+
+                const effRateOld = grossTotalIncome > 0 ? ((finalTaxOld / grossTotalIncome) * 100).toFixed(1) + '%' : '0%';
+                const effRateNew = grossTotalIncome > 0 ? ((finalTaxNew / grossTotalIncome) * 100).toFixed(1) + '%' : '0%';
+                oldEffectiveRate.textContent = effRateOld;
+                newEffectiveRate.textContent = effRateNew;
+
+                resGrossTotal.textContent = formatINR(grossTotalIncome);
+                resOldDeductions.textContent = formatINR(totalOldDeductions);
+                resOldTaxable.textContent = formatINR(taxableIncomeOld);
+                resNewTaxable.textContent = formatINR(taxableIncomeNew);
+
+                // Comparison & Recommendation
+                const diff = Math.abs(finalTaxOld - finalTaxNew);
+                chartDiffText.textContent = `Difference: ${formatINR(diff)}`;
+                chartOldVal.textContent = formatINR(finalTaxOld);
+                chartNewVal.textContent = formatINR(finalTaxNew);
+
+                const maxVal = Math.max(finalTaxOld, finalTaxNew, 1);
+                barOld.style.width = `${Math.min(100, (finalTaxOld / maxVal) * 100)}%`;
+                barNew.style.width = `${Math.min(100, (finalTaxNew / maxVal) * 100)}%`;
+
+                if (finalTaxNew < finalTaxOld) {
+                    recommendationTitle.textContent = "New Tax Regime is Better";
+                    savingsAmountText.textContent = formatINR(diff);
+                    recommendationDesc.innerHTML = `You save <span id="savingsAmountText" class="font-bold text-taxsafe-400">${formatINR(diff)}</span> by choosing the New Tax Regime.`;
+                } else if (finalTaxOld < finalTaxNew) {
+                    recommendationTitle.textContent = "Old Tax Regime is Better";
+                    savingsAmountText.textContent = formatINR(diff);
+                    recommendationDesc.innerHTML = `You save <span id="savingsAmountText" class="font-bold text-amber-400">${formatINR(diff)}</span> by choosing the Old Tax Regime.`;
+                } else {
+                    recommendationTitle.textContent = "Both Regimes Equal";
+                    recommendationDesc.textContent = "Both tax regimes result in identical tax liability for your inputs.";
+                }
+            }
+
+            // Event Listeners for live recalculation
+            form.addEventListener('input', computeTaxes);
+
+            // Reset button functionality
+            resetBtn.addEventListener('click', () => {
+                grossSalaryInput.value = '1500000';
+                hraInput.value = '120000';
+                sec80cInput.value = '150000';
+                sec80dInput.value = '25000';
+                nps80ccdInput.value = '50000';
+                homeLoanInterestInput.value = '0';
+                otherIncomeInput.value = '50000';
+                computeTaxes();
+            });
+
+            // Initial calculation on load
+            computeTaxes();
+        });
+    </script>
+</body>
+</html>
