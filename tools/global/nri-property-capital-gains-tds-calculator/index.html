@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRI Property Sale Capital Gains & Section 195 TDS Calculator</title>
+    <meta name="description" content="Calculate NRI property sale capital gains, Section 195 TDS, and exemptions under Sections 54/54EC/54F. Free calculator for NRIs selling Indian property.">
+    <meta name="keywords" content="NRI property capital gains calculator, Section 195 TDS calculator, NRI property sale tax India, capital gains tax NRI">
+    <link rel="canonical" href="https://taxsafe.in/tools/global/nri-property-capital-gains-tds-calculator/">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #12455b;
+            --accent: #2ecc71;
+            --accent-dark: #27ae60;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text);
+            background: var(--bg-alt);
+            line-height: 1.6;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+        .calculator-card {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .input-group input {
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .input-group select {
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+        }
+        .input-group .unit {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .results-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .results-card h2 { font-size: 1.25rem; margin-bottom: 20px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .result-item .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .result-item .value { font-size: 1.75rem; font-weight: 700; display: block; }
+        .result-item .value.gains { color: #fbbf24; }
+        .result-item .value.tds { color: #feb2b2; }
+        .result-item .value.net { color: var(--accent); }
+        .breakdown-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0 12px;
+        }
+        .breakdown-bar {
+            background: rgba(255,255,255,0.15);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        .breakdown-fill.sale { background: #fbbf24; }
+        .breakdown-fill.tds { background: #feb2b2; }
+        .breakdown-fill.exempt { background: var(--accent); }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .breakdown-row .label { color: rgba(255,255,255,0.85); }
+        .breakdown-row .value { color: #fff; font-weight: 600; }
+        .methodology {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .methodology h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 16px; }
+        .methodology p { margin-bottom: 14px; color: var(--text-light); }
+        .methodology ul { margin-left: 20px; margin-bottom: 14px; }
+        .methodology ul li { margin-bottom: 6px; color: var(--text-light); }
+        .formula {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            font-family: "Courier New", monospace;
+        }
+        .faqs {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .faqs h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 20px; }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item:hover { background: var(--bg-alt); }
+        .faq-question {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: none;
+            margin-top: 8px;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .disclaimer {
+            background: var(--bg-alt);
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-left: 4px solid var(--warning);
+            margin-top: 24px;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 16px; }
+            .calculator-card, .results-card, .methodology, .faqs { padding: 20px; }
+            .input-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.25rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NRI Property Sale Capital Gains & Section 195 TDS Calculator",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "author": {
+            "@type": "Organization",
+            "name": "TaxSafe"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TaxSafe",
+            "url": "https://taxsafe.in"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "description": "Free NRI Property Sale Capital Gains and Section 195 TDS Calculator for NRIs selling Indian property."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is Section 195 TDS for NRI property sale?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Section 195 requires the buyer to deduct TDS at the applicable rate when purchasing property from an NRI. For long-term capital gains, TDS is typically 20% plus surcharge and cess; for short-term gains, it is 30% plus surcharge and cess." }
+            },
+            {
+                "@type": "Question",
+                "name": "What exemptions are available on NRI property sale gains?",
+                "acceptedAnswer": { "@type": "Answer", "text": "NRIs can claim exemptions under Section 54 (reinvestment in residential property), Section 54EC (capital gains bonds), and Section 54F (reinvestment for long-term capital gains other than residential house)." }
+            },
+            {
+                "@type": "Question",
+                "name": "Can NRIs claim indexation benefit?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes, NRIs can claim indexation on long-term capital gains from property sale. Indexation adjusts the purchase cost for inflation using the Cost Inflation Index (CII)." }
+            },
+            {
+                "@type": "Question",
+                "name": "Are these calculations binding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. These are illustrative estimates based on current tax provisions. Actual TDS and capital gains liability depend on your residential status, DTAA benefits, and specific transaction details. Consult a qualified tax expert." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does DTAA reduce TDS on property sale?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes, if the NRI's country of residence has a Double Taxation Avoidance Agreement (DTAA) with India, lower TDS rates may apply. A Tax Residency Certificate (TRC) is typically required to claim DTAA benefits." }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NRI Property Sale Capital Gains & TDS Calculator</h1>
+            <p>Section 195 TDS · Sections 54/54EC/54F exemptions · For NRIs selling Indian property</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="section-title">🏠 Property & Sale Inputs</div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Property Sale Price</label>
+                    <input type="number" id="salePrice" value="20000000" min="0">
+                    <div class="unit">₹</div>
+                </div>
+                <div class="input-group">
+                    <label>Property Purchase Price</label>
+                    <input type="number" id="purchasePrice" value="8000000" min="0">
+                    <div class="unit">₹</div>
+                </div>
+                <div class="input-group">
+                    <label>Year of Purchase</label>
+                    <input type="number" id="purchaseYear" value="2015" min="1980" max="2026">
+                    <div class="unit">YYYY</div>
+                </div>
+                <div class="input-group">
+                    <label>Year of Sale</label>
+                    <input type="number" id="saleYear" value="2026" min="1980" max="2026">
+                    <div class="unit">YYYY</div>
+                </div>
+                <div class="input-group">
+                    <label>Cost of Improvement</label>
+                    <input type="number" id="improvementCost" value="1500000" min="0">
+                    <div class="unit">₹</div>
+                </div>
+                <div class="input-group">
+                    <label>Stamp Duty Paid (Purchase)</label>
+                    <input type="number" id="stampDuty" value="400000" min="0">
+                    <div class="unit">₹</div>
+                </div>
+                <div class="input-group">
+                    <label>Brokerage on Sale</label>
+                    <input type="number" id="brokerageSale" value="300000" min="0">
+                    <div class="unit">₹</div>
+                </div>
+                <div class="input-group">
+                    <label>Holding Period Type</label>
+                    <select id="holdingType" style="padding:10px 12px; border:2px solid var(--border); border-radius:6px; font-size:1rem; background:#fff;">
+                        <option value="ltcg">Long-Term (held > 24 months)</option>
+                        <option value="stcg">Short-Term (held ≤ 24 months)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Section 54 Exemption Claimed</label>
+                    <input type="number" id="sec54Exempt" value="0" min="0">
+                    <div class="unit">₹ (reinvested in residential property)</div>
+                </div>
+                <div class="input-group">
+                    <label>Section 54EC Bonds Invested</label>
+                    <input type="number" id="sec54ecInvested" value="0" min="0">
+                    <div class="unit">₹ (max ₹50 lakh)</div>
+                </div>
+                <div class="input-group">
+                    <label>Section 54F Exemption Claimed</label>
+                    <input type="number" id="sec54fExempt" value="0" min="0">
+                    <div class="unit">₹ (net consideration reinvested)</div>
+                </div>
+                <div class="input-group">
+                    <label>DTAA Benefit Claimed</label>
+                    <select id="dtaaBenefit" style="padding:10px 12px; border:2px solid var(--border); border-radius:6px; font-size:1rem; background:#fff;">
+                        <option value="no">No</option>
+                        <option value="yes">Yes (lower TDS rate applies)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-card">
+            <h2>📊 Capital Gains & TDS Results</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="label">Capital Gains</div>
+                    <span class="value gains" id="capitalGains">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Section 195 TDS</div>
+                    <span class="value tds" id="tdsAmount">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Total Exemptions</div>
+                    <span class="value" id="totalExemptions">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Net Proceeds After TDS</div>
+                    <span class="value net" id="netProceeds">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Taxable Gains</div>
+                    <span class="value" id="taxableGains">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">TDS Rate Applied</div>
+                    <span class="value" id="tdsRate">0%</span>
+                </div>
+            </div>
+
+            <div class="breakdown-title">Sale Proceeds Breakdown</div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill sale" id="saleFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Sale Price</span>
+                <span class="value" id="saleVal">₹0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill tds" id="tdsFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">TDS Deducted</span>
+                <span class="value" id="tdsVal">₹0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill exempt" id="exemptFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Exemptions Claimed</span>
+                <span class="value" id="exemptVal">₹0</span>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> Results are illustrative estimates based on current Indian income tax provisions for NRIs. Section 195 TDS rates, surcharge, cess, and exemption limits may change. DTAA benefits require a Tax Residency Certificate. Consult a qualified tax expert or CA before filing.
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h2>📚 Methodology</h2>
+            <p>This calculator estimates capital gains tax and Section 195 TDS for NRIs selling Indian property.</p>
+            <ul>
+                <li><strong>Cost of Acquisition:</strong> Purchase Price + Stamp Duty Paid</li>
+                <li><strong>Indexed Cost (LTCG only):</strong> Cost of Acquisition × (CII of Sale Year ÷ CII of Purchase Year) + Indexed Improvement Cost</li>
+                <li><strong>Capital Gains:</strong> Sale Price − (Indexed or Actual Cost) − Improvement Cost − Transfer Expenses (brokerage)</li>
+                <li><strong>Short-Term Gains (STCG):</strong> Sale Price − Purchase Price − Improvement − Transfer Expenses (no indexation)</li>
+                <li><strong>Section 195 TDS Rate (LTCG):</strong> 20% + applicable surcharge + 4% cess</li>
+                <li><strong>Section 195 TDS Rate (STCG):</strong> 30% + applicable surcharge + 4% cess</li>
+                <li><strong>DTAA Benefit:</strong> If applicable, lower TDS rate may apply based on the tax treaty with the NRI's country of residence</li>
+                <li><strong>Exemptions:</strong> Section 54 (residential reinvestment), Section 54EC (capital gains bonds up to ₹50 lakh), Section 54F (any residential property reinvestment for non-residential LTCG)</li>
+                <li><strong>Taxable Gains:</strong> Capital Gains − Total Exemptions</li>
+                <li><strong>Net Proceeds:</strong> Sale Price − TDS − Other Deductions</li>
+            </ul>
+            <div class="formula">
+Capital Gains = Sale Price − Indexed Cost of Acquisition − Transfer Expenses<br>
+TDS = Taxable Gains × Applicable Section 195 Rate<br>
+Net Proceeds = Sale Price − TDS Deducted
+            </div>
+        </div>
+
+        <div class="faqs">
+            <h2>❓ Buyer FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is Section 195 TDS for NRI property sale?</div>
+                <div class="faq-answer">Section 195 requires the buyer to deduct TDS at the applicable rate when purchasing property from an NRI. For long-term capital gains, TDS is typically 20% plus surcharge and cess; for short-term gains, it is 30% plus surcharge and cess.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What exemptions are available on NRI property sale gains?</div>
+                <div class="faq-answer">NRIs can claim exemptions under Section 54 (reinvestment in residential property), Section 54EC (capital gains bonds), and Section 54F (reinvestment for long-term capital gains other than residential house).</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can NRIs claim indexation benefit?</div>
+                <div class="faq-answer">Yes, NRIs can claim indexation on long-term capital gains from property sale. Indexation adjusts the purchase cost for inflation using the Cost Inflation Index (CII).</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are these calculations binding?</div>
+                <div class="faq-answer">No. These are illustrative estimates based on current tax provisions. Actual TDS and capital gains liability depend on your residential status, DTAA benefits, and specific transaction details. Consult a qualified tax expert.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Does DTAA reduce TDS on property sale?</div>
+                <div class="faq-answer">Yes, if the NRI's country of residence has a Double Taxation Avoidance Agreement (DTAA) with India, lower TDS rates may apply. A Tax Residency Certificate (TRC) is typically required to claim DTAA benefits.</div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="https://taxsafe.in/" class="btn">← Back to TaxSafe Tools Hub</a>
+        </div>
+
+        <footer>
+            &copy; 2026 TaxSafe Tools Hub. Free NRI tax calculators backed by CAs and tax experts. <br>
+            This tool is for illustrative purposes only and does not constitute tax advice.
+        </footer>
+    </div>
+
+    <script>
+        const ciiValues = {
+            2001: 100, 2002: 105, 2003: 109, 2004: 113, 2005: 117,
+            2006: 122, 2007: 129, 2008: 137, 2009: 148, 2010: 167,
+            2011: 184, 2012: 200, 2013: 220, 2014: 240, 2015: 254,
+            2016: 264, 2017: 272, 2018: 280, 2019: 289, 2020: 301,
+            2021: 317, 2022: 331, 2023: 348, 2024: 363, 2025: 380,
+            2026: 395
+        };
+
+        function getCII(year) {
+            return ciiValues[year] || ciiValues[2026];
+        }
+
+        function formatINR(n) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
+        }
+
+        function formatPercent(n) {
+            return n.toFixed(0) + '%';
+        }
+
+        function calculate() {
+            const salePrice = parseFloat(document.getElementById('salePrice').value) || 0;
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const purchaseYear = parseInt(document.getElementById('purchaseYear').value) || 2015;
+            const saleYear = parseInt(document.getElementById('saleYear').value) || 2026;
+            const improvementCost = parseFloat(document.getElementById('improvementCost').value) || 0;
+            const stampDuty = parseFloat(document.getElementById('stampDuty').value) || 0;
+            const brokerageSale = parseFloat(document.getElementById('brokerageSale').value) || 0;
+            const holdingType = document.getElementById('holdingType').value;
+            const sec54Exempt = parseFloat(document.getElementById('sec54Exempt').value) || 0;
+            const sec54ecInvested = Math.min(parseFloat(document.getElementById('sec54ecInvested').value) || 0, 5000000);
+            const sec54fExempt = parseFloat(document.getElementById('sec54fExempt').value) || 0;
+            const dtaaBenefit = document.getElementById('dtaaBenefit').value;
+
+            const holdingYears = saleYear - purchaseYear;
+            const isLTCG = holdingType === 'ltcg';
+
+            const costOfAcquisition = purchasePrice + stampDuty;
+
+            let indexedCost;
+            if (isLTCG) {
+                const ciiPurchase = getCII(purchaseYear);
+                const ciiSale = getCII(saleYear);
+                indexedCost = costOfAcquisition * (ciiSale / ciiPurchase);
+                const indexedImprovement = improvementCost * (ciiSale / ciiPurchase);
+                const totalIndexedCost = indexedCost + indexedImprovement;
+            } else {
+                indexedCost = costOfAcquisition + improvementCost;
+            }
+
+            let capitalGains;
+            if (isLTCG) {
+                capitalGains = Math.max(0, salePrice - (costOfAcquisition * (getCII(saleYear) / getCII(purchaseYear))) - (improvementCost * (getCII(saleYear) / getCII(purchaseYear))) - brokerageSale);
+            } else {
+                capitalGains = Math.max(0, salePrice - costOfAcquisition - improvementCost - brokerageSale);
+            }
+
+            const totalExemptions = sec54Exempt + sec54ecInvested + sec54fExempt;
+            const taxableGains = Math.max(0, capitalGains - totalExemptions);
+
+            let tdsRate;
+            if (dtaaBenefit === 'yes') {
+                tdsRate = isLTCG ? 12.5 : 15;
+            } else {
+                tdsRate = isLTCG ? 20 : 30;
+            }
+
+            const surchargeRate = taxableGains > 50000000 ? 0.15 : 0;
+            const cessRate = 0.04;
+
+            const tdsAmount = taxableGains * (tdsRate / 100) * (1 + surchargeRate) * (1 + cessRate);
+
+            const netProceeds = salePrice - tdsAmount;
+
+            document.getElementById('capitalGains').textContent = formatINR(capitalGains);
+            document.getElementById('tdsAmount').textContent = formatINR(tdsAmount);
+            document.getElementById('totalExemptions').textContent = formatINR(totalExemptions);
+            document.getElementById('netProceeds').textContent = formatINR(netProceeds);
+            document.getElementById('taxableGains').textContent = formatINR(taxableGains);
+            document.getElementById('tdsRate').textContent = formatPercent(tdsRate * (1 + surchargeRate) * (1 + cessRate));
+
+            const total = salePrice;
+            const salePct = 100;
+            const tdsPct = total > 0 ? (tdsAmount / total) * 100 : 0;
+            const exemptPct = total > 0 ? (totalExemptions / total) * 100 : 0;
+
+            document.getElementById('saleFill').style.width = salePct + '%';
+            document.getElementById('saleVal').textContent = formatINR(salePrice);
+            document.getElementById('tdsFill').style.width = tdsPct + '%';
+            document.getElementById('tdsVal').textContent = formatINR(tdsAmount);
+            document.getElementById('exemptFill').style.width = exemptPct + '%';
+            document.getElementById('exemptVal').textContent = formatINR(totalExemptions);
+        }
+
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', calculate);
+        });
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
