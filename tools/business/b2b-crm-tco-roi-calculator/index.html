@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B CRM TCO & ROI Calculator — Free Total Cost of Ownership Tool</title>
+    <meta name="description" content="Calculate the true total cost of ownership and return on investment for a B2B CRM platform. Free, instant, no signup required.">
+    <meta name="keywords" content="CRM TCO calculator, B2B CRM ROI calculator, total cost of ownership, CRM investment return, sales software ROI">
+    <link rel="canonical" href="https://taxsafe.in/tools/business/b2b-crm-tco-roi-calculator/">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #12455b;
+            --accent: #2ecc71;
+            --accent-dark: #27ae60;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text);
+            background: var(--bg-alt);
+            line-height: 1.6;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+        .calculator-card {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .input-group input {
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .input-group .unit {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .results-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .results-card h2 { font-size: 1.25rem; margin-bottom: 20px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .result-item .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .result-item .value { font-size: 1.75rem; font-weight: 700; display: block; }
+        .result-item .value.roi-positive { color: var(--accent); }
+        .result-item .value.roi-negative { color: #feb2b2; }
+        .breakdown-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0 12px;
+        }
+        .breakdown-bar {
+            background: rgba(255,255,255,0.15);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        .breakdown-fill.tco { background: var(--warning); }
+        .breakdown-fill.roi { background: var(--accent); }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .breakdown-row .label { color: rgba(255,255,255,0.85); }
+        .breakdown-row .value { color: #fff; font-weight: 600; }
+        .methodology {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .methodology h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 16px; }
+        .methodology p { margin-bottom: 14px; color: var(--text-light); }
+        .methodology ul { margin-left: 20px; margin-bottom: 14px; }
+        .methodology ul li { margin-bottom: 6px; color: var(--text-light); }
+        .formula {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            font-family: "Courier New", monospace;
+        }
+        .faqs {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .faqs h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 20px; }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item:hover { background: var(--bg-alt); }
+        .faq-question {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: none;
+            margin-top: 8px;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .disclaimer {
+            background: var(--bg-alt);
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-left: 4px solid var(--warning);
+            margin-top: 24px;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 16px; }
+            .calculator-card, .results-card, .methodology, .faqs { padding: 20px; }
+            .input-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.25rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "B2B CRM TCO & ROI Calculator",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "author": {
+            "@type": "Organization",
+            "name": "TaxSafe"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TaxSafe",
+            "url": "https://taxsafe.in"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": "Free B2B CRM Total Cost of Ownership and ROI Calculator for businesses evaluating CRM software investments."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is TCO in CRM software?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Total Cost of Ownership (TCO) includes all costs of owning and operating a CRM over time — subscription fees, implementation, training, customization, integrations, and ongoing administration — not just the monthly per-user price." }
+            },
+            {
+                "@type": "Question",
+                "name": "How is CRM ROI calculated?",
+                "acceptedAnswer": { "@type": "Answer", "text": "CRM ROI measures the financial return from CRM investment relative to its cost. It compares annual benefits (time saved, conversion improvement, deal size increase, churn reduction) against the total annual cost of ownership." }
+            },
+            {
+                "@type": "Question",
+                "name": "What counts as a good CRM ROI?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A healthy CRM ROI is typically above 200–300%. Positive payback within 12 months indicates strong value. Results vary by industry, CRM maturity, and adoption quality." }
+            },
+            {
+                "@type": "Question",
+                "name": "Are these estimates binding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. These are illustrative estimates based on your inputs. Actual costs and returns depend on vendor pricing, implementation complexity, team adoption, and business context. Consult a financial advisor before making purchasing decisions." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does this reference any specific CRM brand?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. This calculator is brand-agnostic and trademark-safe. It works for evaluating any B2B CRM platform without referencing specific vendors or trademarks." }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>B2B CRM TCO & ROI Calculator</h1>
+            <p>Free total cost of ownership and return-on-investment tool for B2B CRM platforms</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="section-title">📊 Calculator Inputs</div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Number of Users</label>
+                    <input type="number" id="users" value="25" min="1">
+                    <div class="unit">total paid seats</div>
+                </div>
+                <div class="input-group">
+                    <label>Monthly Cost per User</label>
+                    <input type="number" id="monthlyPerUser" value="65" min="0">
+                    <div class="unit">USD / user / month</div>
+                </div>
+                <div class="input-group">
+                    <label>Implementation Cost</label>
+                    <input type="number" id="implCost" value="8000" min="0">
+                    <div class="unit">one-time USD</div>
+                </div>
+                <div class="input-group">
+                    <label>Training Cost</label>
+                    <input type="number" id="trainingCost" value="3000" min="0">
+                    <div class="unit">one-time USD</div>
+                </div>
+                <div class="input-group">
+                    <label>Manual Hours Saved per Week</label>
+                    <input type="number" id="hoursSaved" value="40" min="0">
+                    <div class="unit">hours / week</div>
+                </div>
+                <div class="input-group">
+                    <label>Average Hourly Labor Cost</label>
+                    <input type="number" id="laborRate" value="45" min="0">
+                    <div class="unit">USD / hour</div>
+                </div>
+                <div class="input-group">
+                    <label>Expected Conversion Rate Improvement</label>
+                    <input type="number" id="convImprovement" value="12" min="0" max="100">
+                    <div class="unit">% increase</div>
+                </div>
+                <div class="input-group">
+                    <label>Average Deal Size</label>
+                    <input type="number" id="dealSize" value="15000" min="0">
+                    <div class="unit">USD per deal</div>
+                </div>
+                <div class="input-group">
+                    <label>Additional Deals per Year</label>
+                    <input type="number" id="extraDeals" value="8" min="0">
+                    <div class="unit">deals / year</div>
+                </div>
+                <div class="input-group">
+                    <label>Current Annual CRM Churn Rate</label>
+                    <input type="number" id="churnRate" value="8" min="0" max="100">
+                    <div class="unit">% of customers</div>
+                </div>
+                <div class="input-group">
+                    <label>Data Consolidation Hours Saved per Month</label>
+                    <input type="number" id="consolidationHours" value="16" min="0">
+                    <div class="unit">hours / month</div>
+                </div>
+                <div class="input-group">
+                    <label>Analysis Period</label>
+                    <input type="number" id="years" value="3" min="1" max="10">
+                    <div class="unit">years</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-card">
+            <h2>📈 Results & ROI Analysis</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="label">Annual TCO</div>
+                    <span class="value" id="annualTco">$0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">3-Year TCO</div>
+                    <span class="value" id="threeYearTco">$0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Annual Benefit</div>
+                    <span class="value" id="annualBenefit">$0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Net Annual ROI</div>
+                    <span class="value" id="annualRoi" class="roi-positive">0%</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Payback Period</div>
+                    <span class="value" id="payback">—</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">3-Year Net Return</div>
+                    <span class="value" id="threeYearNet">$0</span>
+                </div>
+            </div>
+
+            <div class="breakdown-title">Cost Breakdown (Annual)</div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill tco" id="subFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Subscription</span>
+                <span class="value" id="subVal">$0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill tco" id="implFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Implementation & Training</span>
+                <span class="value" id="implVal">$0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill tco" id="adminFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Ongoing Administration</span>
+                <span class="value" id="adminVal">$0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill roi" id="benefitFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Annual Benefit</span>
+                <span class="value" id="benefitVal">$0</span>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> Results are illustrative estimates based on your inputs. Actual CRM costs and returns vary by vendor, implementation, team adoption, and business context. This is not financial or procurement advice. Consult a qualified advisor before making software purchasing decisions.
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h2>📚 Methodology</h2>
+            <p>This calculator estimates the Total Cost of Ownership (TCO) and Return on Investment (ROI) for a B2B CRM platform over your chosen analysis period.</p>
+            <ul>
+                <li><strong>Annual Subscription Cost:</strong> Users × Monthly Cost per User × 12</li>
+                <li><strong>Implementation & Training (amortized):</strong> (One-time Implementation + Training) ÷ Analysis Period</li>
+                <li><strong>Ongoing Administration:</strong> Estimated at 5% of annual subscription, covering CRM admin, data hygiene, and user support</li>
+                <li><strong>Annual TCO:</strong> Subscription + Amortized Implementation/Training + Administration</li>
+                <li><strong>Labor Savings:</strong> Manual Hours Saved per Week × Hourly Labor Cost × 52 weeks</li>
+                <li><strong>Revenue Uplift:</strong> Conversion Improvement% × Average Deal Size × Additional Deals per Year</li>
+                <li><strong>Churn Reduction Value:</strong> Estimated at 3% of Annual TCO × (100 − Churn Rate)%</li>
+                <li><strong>Data Consolidation Savings:</strong> Consolidation Hours Saved per Month × Hourly Labor Cost × 12</li>
+                <li><strong>Annual Benefit:</strong> Labor Savings + Revenue Uplift + Churn Reduction Value + Data Consolidation Savings</li>
+                <li><strong>Net Annual ROI:</strong> ((Annual Benefit − Annual TCO) ÷ Annual TCO) × 100</li>
+                <li><strong>Payback Period:</strong> Annual TCO ÷ Annual Benefit × 12 months</li>
+            </ul>
+            <div class="formula">
+ROI = ((Annual Benefit − Annual TCO) ÷ Annual TCO) × 100<br>
+Payback (months) = (Annual TCO ÷ Annual Benefit) × 12
+            </div>
+        </div>
+
+        <div class="faqs">
+            <h2>❓ Buyer FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is TCO in CRM software?</div>
+                <div class="faq-answer">Total Cost of Ownership includes every cost of owning and operating a CRM — subscription fees, implementation, training, customization, integrations, and ongoing administration — not just the monthly per-user price.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How is CRM ROI calculated?</div>
+                <div class="faq-answer">CRM ROI compares the annual financial benefits (time saved, conversion improvement, deal size increase, churn reduction) against the total annual cost of ownership, expressed as a percentage.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What counts as a good CRM ROI?</div>
+                <div class="faq-answer">A healthy CRM ROI is typically above 200–300%. Positive payback within 12 months indicates strong value, though results vary by industry and adoption quality.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are these estimates binding?</div>
+                <div class="faq-answer">No. These are illustrative estimates based on your inputs. Actual costs depend on vendor pricing, implementation complexity, and team adoption. Consult a financial advisor before purchasing.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Does this reference any specific CRM brand?</div>
+                <div class="faq-answer">No. This calculator is brand-agnostic and trademark-safe. It works for evaluating any B2B CRM platform without referencing specific vendors or trademarks.</div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="https://taxsafe.in/" class="btn">← Back to TaxSafe Tools Hub</a>
+        </div>
+
+        <footer>
+            &copy; 2026 TaxSafe Tools Hub. Free India & NRI tax calculators backed by compliance experts. <br>
+            This tool is for illustrative purposes only and does not constitute financial or tax advice.
+        </footer>
+    </div>
+
+    <script>
+        const inputs = [
+            'users','monthlyPerUser','implCost','trainingCost','hoursSaved','laborRate',
+            'convImprovement','dealSize','extraDeals','churnRate','consolidationHours','years'
+        ];
+
+        function formatCurrency(n) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
+        }
+
+        function formatPercent(n) {
+            return n.toFixed(0) + '%';
+        }
+
+        function calculate() {
+            const users = parseFloat(document.getElementById('users').value) || 0;
+            const monthlyPerUser = parseFloat(document.getElementById('monthlyPerUser').value) || 0;
+            const implCost = parseFloat(document.getElementById('implCost').value) || 0;
+            const trainingCost = parseFloat(document.getElementById('trainingCost').value) || 0;
+            const hoursSaved = parseFloat(document.getElementById('hoursSaved').value) || 0;
+            const laborRate = parseFloat(document.getElementById('laborRate').value) || 0;
+            const convImprovement = parseFloat(document.getElementById('convImprovement').value) || 0;
+            const dealSize = parseFloat(document.getElementById('dealSize').value) || 0;
+            const extraDeals = parseFloat(document.getElementById('extraDeals').value) || 0;
+            const churnRate = parseFloat(document.getElementById('churnRate').value) || 0;
+            const consolidationHours = parseFloat(document.getElementById('consolidationHours').value) || 0;
+            const years = parseFloat(document.getElementById('years').value) || 1;
+
+            const annualSubscription = users * monthlyPerUser * 12;
+            const annualImplTraining = (implCost + trainingCost) / years;
+            const annualAdmin = annualSubscription * 0.05;
+            const annualTco = annualSubscription + annualImplTraining + annualAdmin;
+
+            const laborSavings = hoursSaved * laborRate * 52;
+            const revenueUplift = (convImprovement / 100) * dealSize * extraDeals;
+            const churnReduction = annualTco * 0.03 * ((100 - churnRate) / 100);
+            const consolidationSavings = consolidationHours * laborRate * 12;
+            const annualBenefit = laborSavings + revenueUplift + churnReduction + consolidationSavings;
+
+            const netAnnualRoi = annualTco > 0 ? ((annualBenefit - annualTco) / annualTco) * 100 : 0;
+            const paybackMonths = annualBenefit > 0 ? (annualTco / annualBenefit) * 12 : 0;
+            const threeYearTco = annualTco * years;
+            const threeYearNet = (annualBenefit - annualTco) * years;
+
+            document.getElementById('annualTco').textContent = formatCurrency(annualTco);
+            document.getElementById('threeYearTco').textContent = formatCurrency(threeYearTco);
+            document.getElementById('annualBenefit').textContent = formatCurrency(annualBenefit);
+            const roiEl = document.getElementById('annualRoi');
+            roiEl.textContent = formatPercent(netAnnualRoi);
+            roiEl.className = 'value ' + (netAnnualRoi >= 0 ? 'roi-positive' : 'roi-negative');
+            document.getElementById('payback').textContent = paybackMonths > 0 && paybackMonths < 120 ? paybackMonths.toFixed(1) + ' months' : 'Never';
+            document.getElementById('threeYearNet').textContent = formatCurrency(threeYearNet);
+
+            const total = annualTco + annualBenefit;
+            const subPct = total > 0 ? (annualSubscription / total) * 100 : 0;
+            const implPct = total > 0 ? (annualImplTraining / total) * 100 : 0;
+            const adminPct = total > 0 ? (annualAdmin / total) * 100 : 0;
+            const benefitPct = total > 0 ? (annualBenefit / total) * 100 : 0;
+
+            document.getElementById('subFill').style.width = subPct + '%';
+            document.getElementById('subVal').textContent = formatCurrency(annualSubscription);
+            document.getElementById('implFill').style.width = implPct + '%';
+            document.getElementById('implVal').textContent = formatCurrency(annualImplTraining);
+            document.getElementById('adminFill').style.width = adminPct + '%';
+            document.getElementById('adminVal').textContent = formatCurrency(annualAdmin);
+            document.getElementById('benefitFill').style.width = benefitPct + '%';
+            document.getElementById('benefitVal').textContent = formatCurrency(annualBenefit);
+        }
+
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
