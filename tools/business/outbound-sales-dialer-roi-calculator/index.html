@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outbound Sales Dialer ROI Calculator — Free Return on Investment Tool</title>
+    <meta name="description" content="Calculate the true return on investment for an outbound sales dialer platform. Free, instant, no signup required.">
+    <meta name="keywords" content="sales dialer ROI calculator, outbound dialer ROI, sales automation ROI, dialer investment return, outbound sales calculator">
+    <link rel="canonical" href="https://taxsafe.in/tools/business/outbound-sales-dialer-roi-calculator/">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #12455b;
+            --accent: #2ecc71;
+            --accent-dark: #27ae60;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text);
+            background: var(--bg-alt);
+            line-height: 1.6;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+        .calculator-card {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .input-group input {
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .input-group .unit {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .results-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .results-card h2 { font-size: 1.25rem; margin-bottom: 20px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .result-item .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .result-item .value { font-size: 1.75rem; font-weight: 700; display: block; }
+        .result-item .value.roi-positive { color: var(--accent); }
+        .result-item .value.roi-negative { color: #feb2b2; }
+        .breakdown-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0 12px;
+        }
+        .breakdown-bar {
+            background: rgba(255,255,255,0.15);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        .breakdown-fill.cost { background: var(--warning); }
+        .breakdown-fill.roi { background: var(--accent); }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .breakdown-row .label { color: rgba(255,255,255,0.85); }
+        .breakdown-row .value { color: #fff; font-weight: 600; }
+        .methodology {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .methodology h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 16px; }
+        .methodology p { margin-bottom: 14px; color: var(--text-light); }
+        .methodology ul { margin-left: 20px; margin-bottom: 14px; }
+        .methodology ul li { margin-bottom: 6px; color: var(--text-light); }
+        .formula {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            font-family: "Courier New", monospace;
+        }
+        .faqs {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .faqs h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 20px; }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item:hover { background: var(--bg-alt); }
+        .faq-question {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: none;
+            margin-top: 8px;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .disclaimer {
+            background: var(--bg-alt);
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-left: 4px solid var(--warning);
+            margin-top: 24px;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 16px; }
+            .calculator-card, .results-card, .methodology, .faqs { padding: 20px; }
+            .input-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.25rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Outbound Sales Dialer ROI Calculator",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "author": {
+            "@type": "Organization",
+            "name": "TaxSafe"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TaxSafe",
+            "url": "https://taxsafe.in"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": "Free Outbound Sales Dialer Return on Investment Calculator for sales teams evaluating dialer software investments."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a sales dialer ROI calculator?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A sales dialer ROI calculator estimates the financial return from investing in an outbound dialer platform by comparing increased connect rates, meeting bookings, and revenue against the total cost of the dialer solution." }
+            },
+            {
+                "@type": "Question",
+                "name": "How is dialer ROI calculated?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Dialer ROI measures annual benefits (additional meetings booked, time saved on manual dialing, revenue from extra conversations) against the total annual cost (platform fees, seats, implementation, training)." }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a good dialer payback period?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A healthy payback period for sales dialer software is typically under 6 months. If the dialer helps reps book even a few additional meetings per week, the investment often pays for itself quickly." }
+            },
+            {
+                "@type": "Question",
+                "name": "Are these estimates binding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. These are illustrative estimates based on your inputs. Actual results depend on dialer performance, rep skill, lead quality, and market conditions. Consult a sales operations leader before purchasing." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does this reference any specific dialer brand?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. This calculator is brand-agnostic and trademark-safe. It works for evaluating any outbound sales dialer platform without referencing specific vendors or trademarks." }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Outbound Sales Dialer ROI Calculator</h1>
+            <p>Free return-on-investment tool for outbound sales dialer platforms</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="section-title">📊 Calculator Inputs</div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Number of Sales Reps</label>
+                    <input type="number" id="reps" value="10" min="1">
+                    <div class="unit">outbound reps</div>
+                </div>
+                <div class="input-group">
+                    <label>Dials per Rep per Day</label>
+                    <input type="number" id="dialsPerDay" value="80" min="0">
+                    <div class="unit">dials / rep / day</div>
+                </div>
+                <div class="input-group">
+                    <label>Connect Rate</label>
+                    <input type="number" id="connectRate" value="8" min="0" max="100">
+                    <div class="unit">% of dials answered</div>
+                </div>
+                <div class="input-group">
+                    <label>Average Talk Time</label>
+                    <input type="number" id="talkTime" value="4" min="0">
+                    <div class="unit">minutes per call</div>
+                </div>
+                <div class="input-group">
+                    <label>Current Cost per Lead</label>
+                    <input type="number" id="costPerLead" value="45" min="0">
+                    <div class="unit">USD per lead</div>
+                </div>
+                <div class="input-group">
+                    <label>Meetings Booked per Week</label>
+                    <input type="number" id="meetingsWeek" value="12" min="0">
+                    <div class="unit">meetings / week</div>
+                </div>
+                <div class="input-group">
+                    <label>Average Deal Value</label>
+                    <input type="number" id="dealValue" value="18000" min="0">
+                    <div class="unit">USD per deal</div>
+                </div>
+                <div class="input-group">
+                    <label>Win Rate</label>
+                    <input type="number" id="winRate" value="22" min="0" max="100">
+                    <div class="unit">% of meetings won</div>
+                </div>
+                <div class="input-group">
+                    <label>Rep Fully-Loaded Hourly Cost</label>
+                    <input type="number" id="hourlyCost" value="55" min="0">
+                    <div class="unit">USD / hour</div>
+                </div>
+                <div class="input-group">
+                    <label>Dialer Platform Cost per Seat</label>
+                    <input type="number" id="seatCost" value="90" min="0">
+                    <div class="unit">USD / seat / month</div>
+                </div>
+                <div class="input-group">
+                    <label>Voicemail Drop Time Saved per Call</label>
+                    <input type="number" id="vmTimeSaved" value="30" min="0">
+                    <div class="unit">seconds per call</div>
+                </div>
+                <div class="input-group">
+                    <label>Analysis Period</label>
+                    <input type="number" id="years" value="3" min="1" max="10">
+                    <div class="unit">years</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-card">
+            <h2>📈 Results & ROI Analysis</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="label">Annual Dialer Cost</div>
+                    <span class="value" id="annualCost">$0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">3-Year Dialer Cost</div>
+                    <span class="value" id="threeYearCost">$0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Annual Benefit</div>
+                    <span class="value" id="annualBenefit">$0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Net Annual ROI</div>
+                    <span class="value" id="annualRoi" class="roi-positive">0%</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Payback Period</div>
+                    <span class="value" id="payback">—</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">3-Year Net Return</div>
+                    <span class="value" id="threeYearNet">$0</span>
+                </div>
+            </div>
+
+            <div class="breakdown-title">Cost Breakdown (Annual)</div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill cost" id="platformFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Platform Subscriptions</span>
+                <span class="value" id="platformVal">$0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill cost" id="laborFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Rep Dialing Labor</span>
+                <span class="value" id="laborVal">$0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill cost" id="adminFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Administration & Training</span>
+                <span class="value" id="adminVal">$0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill roi" id="benefitFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Annual Benefit</span>
+                <span class="value" id="benefitVal">$0</span>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> Results are illustrative estimates based on your inputs. Actual dialer performance and returns vary by platform, rep skill, lead quality, and market conditions. This is not financial or sales advice. Consult a qualified sales operations advisor before purchasing.
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h2>📚 Methodology</h2>
+            <p>This calculator estimates the Total Cost of Ownership (TCO) and Return on Investment (ROI) for an outbound sales dialer platform over your chosen analysis period.</p>
+            <ul>
+                <li><strong>Annual Platform Cost:</strong> Reps × Platform Cost per Seat × 12</li>
+                <li><strong>Rep Dialing Labor (annual):</strong> Dials per Rep per Day × Connect Rate% × Average Talk Time ÷ 60 × Hourly Cost × Reps × 250 working days</li>
+                <li><strong>Voicemail Time Savings:</strong> Dials per Rep per Day × (1 − Connect Rate%) × Voicemail Time Saved ÷ 60 × Hourly Cost × Reps × 250 days</li>
+                <li><strong>Annual TCO:</strong> Platform Cost + Dialing Labor + Administration & Training (5% of platform cost)</li>
+                <li><strong>Meetings per Year:</strong> Meetings Booked per Week × 52 weeks</li>
+                <li><strong>Deals Won per Year:</strong> Meetings per Year × Win Rate%</li>
+                <li><strong>Annual Revenue from Dialer:</strong> Deals Won per Year × Average Deal Value</li>
+                <li><strong>Cost per Lead Savings:</strong> Meetings per Year × Cost per Lead</li>
+                <li><strong>Annual Benefit:</strong> Revenue from Dialer + Cost per Lead Savings + Voicemail Time Savings</li>
+                <li><strong>Net Annual ROI:</strong> ((Annual Benefit − Annual TCO) ÷ Annual TCO) × 100</li>
+                <li><strong>Payback Period:</strong> Annual TCO ÷ Annual Benefit × 12 months</li>
+            </ul>
+            <div class="formula">
+ROI = ((Annual Benefit − Annual TCO) ÷ Annual TCO) × 100<br>
+Payback (months) = (Annual TCO ÷ Annual Benefit) × 12
+            </div>
+        </div>
+
+        <div class="faqs">
+            <h2>❓ Buyer FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is a sales dialer ROI calculator?</div>
+                <div class="faq-answer">A sales dialer ROI calculator estimates the financial return from investing in an outbound dialer platform by comparing increased connect rates, meeting bookings, and revenue against the total cost of the dialer solution.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How is dialer ROI calculated?</div>
+                <div class="faq-answer">Dialer ROI measures annual benefits (additional meetings booked, time saved on manual dialing, revenue from extra conversations) against the total annual cost (platform fees, seats, implementation, training).</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What is a good dialer payback period?</div>
+                <div class="faq-answer">A healthy payback period for sales dialer software is typically under 6 months. If the dialer helps reps book even a few additional meetings per week, the investment often pays for itself quickly.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are these estimates binding?</div>
+                <div class="faq-answer">No. These are illustrative estimates based on your inputs. Actual results depend on dialer performance, rep skill, lead quality, and market conditions. Consult a sales operations leader before purchasing.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Does this reference any specific dialer brand?</div>
+                <div class="faq-answer">No. This calculator is brand-agnostic and trademark-safe. It works for evaluating any outbound sales dialer platform without referencing specific vendors or trademarks.</div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="https://taxsafe.in/" class="btn">← Back to TaxSafe Tools Hub</a>
+        </div>
+
+        <footer>
+            &copy; 2026 TaxSafe Tools Hub. Free sales & business calculators. <br>
+            This tool is for illustrative purposes only and does not constitute financial or sales advice.
+        </footer>
+    </div>
+
+    <script>
+        const inputs = [
+            'reps','dialsPerDay','connectRate','talkTime','costPerLead','meetingsWeek',
+            'dealValue','winRate','hourlyCost','seatCost','vmTimeSaved','years'
+        ];
+
+        function formatCurrency(n) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
+        }
+
+        function formatPercent(n) {
+            return n.toFixed(0) + '%';
+        }
+
+        function calculate() {
+            const reps = parseFloat(document.getElementById('reps').value) || 0;
+            const dialsPerDay = parseFloat(document.getElementById('dialsPerDay').value) || 0;
+            const connectRate = parseFloat(document.getElementById('connectRate').value) || 0;
+            const talkTime = parseFloat(document.getElementById('talkTime').value) || 0;
+            const costPerLead = parseFloat(document.getElementById('costPerLead').value) || 0;
+            const meetingsWeek = parseFloat(document.getElementById('meetingsWeek').value) || 0;
+            const dealValue = parseFloat(document.getElementById('dealValue').value) || 0;
+            const winRate = parseFloat(document.getElementById('winRate').value) || 0;
+            const hourlyCost = parseFloat(document.getElementById('hourlyCost').value) || 0;
+            const seatCost = parseFloat(document.getElementById('seatCost').value) || 0;
+            const vmTimeSaved = parseFloat(document.getElementById('vmTimeSaved').value) || 0;
+            const years = parseFloat(document.getElementById('years').value) || 1;
+
+            const workingDays = 250;
+
+            const annualPlatform = reps * seatCost * 12;
+            const connectedDialsPerYear = reps * dialsPerDay * (connectRate / 100) * workingDays;
+            const dialingLaborHours = connectedDialsPerYear * talkTime / 60;
+            const annualDialingLabor = dialingLaborHours * hourlyCost;
+
+            const nonConnectedDialsPerYear = reps * dialsPerDay * ((100 - connectRate) / 100) * workingDays;
+            const vmTimeSavedHours = nonConnectedDialsPerYear * (vmTimeSaved / 60) * hourlyCost;
+
+            const annualAdminTraining = annualPlatform * 0.05;
+            const annualTco = annualPlatform + annualDialingLabor + annualAdminTraining;
+
+            const meetingsPerYear = meetingsWeek * 52;
+            const dealsWonPerYear = meetingsPerYear * (winRate / 100);
+            const annualRevenue = dealsWonPerYear * dealValue;
+            const leadSavings = meetingsPerYear * costPerLead;
+            const annualBenefit = annualRevenue + leadSavings + vmTimeSavedHours;
+
+            const netAnnualRoi = annualTco > 0 ? ((annualBenefit - annualTco) / annualTco) * 100 : 0;
+            const paybackMonths = annualBenefit > 0 ? (annualTco / annualBenefit) * 12 : 0;
+            const threeYearTco = annualTco * years;
+            const threeYearNet = (annualBenefit - annualTco) * years;
+
+            document.getElementById('annualCost').textContent = formatCurrency(annualTco);
+            document.getElementById('threeYearCost').textContent = formatCurrency(threeYearTco);
+            document.getElementById('annualBenefit').textContent = formatCurrency(annualBenefit);
+            const roiEl = document.getElementById('annualRoi');
+            roiEl.textContent = formatPercent(netAnnualRoi);
+            roiEl.className = 'value ' + (netAnnualRoi >= 0 ? 'roi-positive' : 'roi-negative');
+            document.getElementById('payback').textContent = paybackMonths > 0 && paybackMonths < 120 ? paybackMonths.toFixed(1) + ' months' : 'Never';
+            document.getElementById('threeYearNet').textContent = formatCurrency(threeYearNet);
+
+            const total = annualTco + annualBenefit;
+            const platformPct = total > 0 ? (annualPlatform / total) * 100 : 0;
+            const laborPct = total > 0 ? (annualDialingLabor / total) * 100 : 0;
+            const adminPct = total > 0 ? (annualAdminTraining / total) * 100 : 0;
+            const benefitPct = total > 0 ? (annualBenefit / total) * 100 : 0;
+
+            document.getElementById('platformFill').style.width = platformPct + '%';
+            document.getElementById('platformVal').textContent = formatCurrency(annualPlatform);
+            document.getElementById('laborFill').style.width = laborPct + '%';
+            document.getElementById('laborVal').textContent = formatCurrency(annualDialingLabor);
+            document.getElementById('adminFill').style.width = adminPct + '%';
+            document.getElementById('adminVal').textContent = formatCurrency(annualAdminTraining);
+            document.getElementById('benefitFill').style.width = benefitPct + '%';
+            document.getElementById('benefitVal').textContent = formatCurrency(annualBenefit);
+        }
+
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
