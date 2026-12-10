@@ -1,6 +1,6 @@
 date,geo,slug,tool_title,target_audience,live_url,status
 2026-12-10,india,old-vs-new-tax-regime-calculator,Old vs New Income Tax Regime Calculator (India FY 2026-27),"Salaried individuals, freelancers, and pensioners in India comparing tax regimens",https://taxsafe.in/tools/india/old-vs-new-tax-regime-calculator/,live
-2026-12-10,india,section-44ada-freelancer-tax-calculator,Section 44ADA Freelancer & Consultant Tax Savings Calculator,"Indian freelancers and consultants under presumptive taxation",,queued
+2026-12-10,india,section-44ada-freelancer-tax-calculator,Section 44ADA Freelancer & Consultant Tax Savings Calculator,"Indian freelancers and consultants under presumptive taxation",https://taxsafe.in/tools/india/section-44ada-freelancer-tax-calculator/,live
 2026-12-10,india,pvt-ltd-vs-llp-cost-tax-comparator,Pvt Ltd vs LLP vs Proprietorship Tax & Compliance Comparator,"Indian entrepreneurs choosing business structure",,queued
 2026-12-10,india,gst-lut-export-refund-calculator,GST Zero-Rated Export & LUT Refund Calculator,"Indian exporters and GST-registered businesses",,queued
 2026-12-10,india,indian-startup-incorporation-cost-calculator,Startup & Company Incorporation Cost Calculator,"Indian startup founders and incorporators",,queued
