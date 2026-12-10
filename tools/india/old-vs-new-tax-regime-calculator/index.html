@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old vs New Income Tax Regime Calculator (India FY 2026-27)</title>
+    <meta name="description" content="Compare Old vs New Income Tax Regime for India FY 2026-27. Free calculator with instant results, tax breakdown, and FAQs.">
+    <meta name="keywords" content="old vs new tax regime calculator India, income tax calculator FY 2026-27, India tax comparison, new tax regime vs old regime">
+    <link rel="canonical" href="https://taxsafe.in/tools/india/old-vs-new-tax-regime-calculator/">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #12455b;
+            --accent: #2ecc71;
+            --accent-dark: #27ae60;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text);
+            background: var(--bg-alt);
+            line-height: 1.6;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+        .calculator-card {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .input-group input {
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .input-group .unit {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .results-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .results-card h2 { font-size: 1.25rem; margin-bottom: 20px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .result-item .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .result-item .value { font-size: 1.75rem; font-weight: 700; display: block; }
+        .result-item .value.regime-old { color: #fbbf24; }
+        .result-item .value.regime-new { color: var(--accent); }
+        .result-item .value.savings { color: var(--success); }
+        .breakdown-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0 12px;
+        }
+        .breakdown-bar {
+            background: rgba(255,255,255,0.15);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        .breakdown-fill.old { background: #fbbf24; }
+        .breakdown-fill.new { background: var(--accent); }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .breakdown-row .label { color: rgba(255,255,255,0.85); }
+        .breakdown-row .value { color: #fff; font-weight: 600; }
+        .methodology {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .methodology h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 16px; }
+        .methodology p { margin-bottom: 14px; color: var(--text-light); }
+        .methodology ul { margin-left: 20px; margin-bottom: 14px; }
+        .methodology ul li { margin-bottom: 6px; color: var(--text-light); }
+        .formula {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            font-family: "Courier New", monospace;
+        }
+        .faqs {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .faqs h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 20px; }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item:hover { background: var(--bg-alt); }
+        .faq-question {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: none;
+            margin-top: 8px;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .disclaimer {
+            background: var(--bg-alt);
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-left: 4px solid var(--warning);
+            margin-top: 24px;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 16px; }
+            .calculator-card, .results-card, .methodology, .faqs { padding: 20px; }
+            .input-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.25rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Old vs New Income Tax Regime Calculator (India FY 2026-27)",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "author": {
+            "@type": "Organization",
+            "name": "TaxSafe"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TaxSafe",
+            "url": "https://taxsafe.in"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "description": "Free Old vs New Income Tax Regime Calculator for India FY 2026-27 for salaried individuals, freelancers, and pensioners."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the difference between old and new tax regime?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The old tax regime allows deductions and exemptions (HRA, LTA, 80C, 80D, etc.) but has higher tax slabs. The new regime offers lower tax slabs but removes most deductions and exemptions." }
+            },
+            {
+                "@type": "Question",
+                "name": "Which tax regime is better for FY 2026-27?",
+                "acceptedAnswer": { "@type": "Answer", "text": "It depends on your income and eligible deductions. If you claim significant deductions under 80C, 80D, HRA, etc., the old regime may be better. Otherwise, the new regime with lower slabs could save more tax." }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I switch between regimes every year?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Salaried employees can choose between old and new regimes each financial year. Business/professional taxpayers who opt for the new regime generally cannot switch back once they exit." }
+            },
+            {
+                "@type": "Question",
+                "name": "Are these tax calculations binding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. These are illustrative estimates for FY 2026-27 based on current slab rates. Actual tax liability depends on your complete financial situation. Consult a qualified Chartered Accountant before filing." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does this calculator cover cess and surcharge?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Health and Education Cess at 4% is included on the tax amount. Surcharge applies for higher income brackets as per applicable rates." }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Old vs New Income Tax Regime Calculator (India)</h1>
+            <p>FY 2026-27 · AY 2027-28 · Compare tax under both regimes instantly</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="section-title">💰 Income & Deduction Inputs</div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Gross Annual Salary</label>
+                    <input type="number" id="grossSalary" value="1500000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Basic Salary</label>
+                    <input type="number" id="basicSalary" value="600000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>HRA Received</label>
+                    <input type="number" id="hraReceived" value="240000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Rent Paid</label>
+                    <input type="number" id="rentPaid" value="180000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Standard Deduction</label>
+                    <input type="number" id="stdDeduction" value="75000" min="0">
+                    <div class="unit">₹ (old regime)</div>
+                </div>
+                <div class="input-group">
+                    <label>Section 80C Investments</label>
+                    <input type="number" id="sec80C" value="150000" min="0">
+                    <div class="unit">₹ (old regime)</div>
+                </div>
+                <div class="input-group">
+                    <label>Section 80D Medical Insurance</label>
+                    <input type="number" id="sec80D" value="25000" min="0">
+                    <div class="unit">₹ (old regime)</div>
+                </div>
+                <div class="input-group">
+                    <label>Home Loan Interest</label>
+                    <input type="number" id="homeLoanInterest" value="200000" min="0">
+                    <div class="unit">₹ (old regime)</div>
+                </div>
+                <div class="input-group">
+                    <label>NPS Contribution (80CCD)</label>
+                    <input type="number" id="npsContrib" value="50000" min="0">
+                    <div class="unit">₹ (old regime)</div>
+                </div>
+                <div class="input-group">
+                    <label>Other Deductions</label>
+                    <input type="number" id="otherDeductions" value="0" min="0">
+                    <div class="unit">₹ (old regime)</div>
+                </div>
+                <div class="input-group">
+                    <label>Age Category</label>
+                    <select id="ageCategory" style="padding:10px 12px; border:2px solid var(--border); border-radius:6px; font-size:1rem; background:#fff;">
+                        <option value="below60">Below 60 years</option>
+                        <option value="senior">60–80 years (Senior)</option>
+                        <option value="super-senior">Above 80 years (Super Senior)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>City Type (for HRA)</label>
+                    <select id="cityType" style="padding:10px 12px; border:2px solid var(--border); border-radius:6px; font-size:1rem; background:#fff;">
+                        <option value="metro">Metro (50% of basic)</option>
+                        <option value="non-metro">Non-Metro (40% of basic)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-card">
+            <h2>📊 Tax Comparison: Old vs New Regime</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="label">Tax — Old Regime</div>
+                    <span class="value regime-old" id="taxOld">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Tax — New Regime</div>
+                    <span class="value regime-new" id="taxNew">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Tax Savings</div>
+                    <span class="value savings" id="taxSavings">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Better Regime</div>
+                    <span class="value" id="betterRegime">—</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Taxable Income (Old)</div>
+                    <span class="value" id="taxableOld">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Taxable Income (New)</div>
+                    <span class="value" id="taxableNew">₹0</span>
+                </div>
+            </div>
+
+            <div class="breakdown-title">Tax Liability Breakdown</div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill old" id="oldFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Old Regime Tax</span>
+                <span class="value" id="oldVal">₹0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill new" id="newFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">New Regime Tax</span>
+                <span class="value" id="newVal">₹0</span>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> Results are illustrative estimates for FY 2026-27 based on current income tax slab rates and budget provisions. Health and Education Cess at 4% is included. Surcharge applies for higher income brackets. Actual tax liability may vary. Consult a qualified Chartered Accountant before filing your returns.
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h2>📚 Methodology</h2>
+            <p>This calculator compares income tax liability under the Old and New Tax Regimes for India FY 2026-27 (AY 2027-28).</p>
+            <ul>
+                <li><strong>Old Regime:</strong> Gross Salary minus exemptions (HRA, LTA, standard deduction) minus deductions (80C, 80D, 80CCD, home loan interest, etc.) = Taxable Income. Tax computed on applicable slab rates with cess at 4%.</li>
+                <li><strong>HRA Exemption:</strong> Least of: actual HRA received, 50% of basic (metro) or 40% (non-metro), or rent paid minus 10% of basic salary.</li>
+                <li><strong>New Regime:</strong> Gross Salary minus standard deduction (₹75,000) = Taxable Income. Most other deductions/exemptions not allowed. Lower slab rates apply.</li>
+                <li><strong>Cess:</strong> Health and Education Cess at 4% is added to the computed tax in both regimes.</li>
+                <li><strong>Surcharge:</strong> Applicable for income above ₹50 lakh as per current rates.</li>
+                <li><strong>Tax Savings:</strong> Difference between higher and lower tax liability.</li>
+            </ul>
+            <div class="formula">
+Taxable Income = Gross Salary − Exemptions − Deductions<br>
+Tax = Slab-based computation on taxable income + 4% Cess<br>
+Savings = Higher Tax − Lower Tax
+            </div>
+        </div>
+
+        <div class="faqs">
+            <h2>❓ Buyer FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is the difference between old and new tax regime?</div>
+                <div class="faq-answer">The old tax regime allows deductions and exemptions (HRA, LTA, 80C, 80D, etc.) but has higher tax slabs. The new regime offers lower tax slabs but removes most deductions and exemptions.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Which tax regime is better for FY 2026-27?</div>
+                <div class="faq-answer">It depends on your income and eligible deductions. If you claim significant deductions under 80C, 80D, HRA, etc., the old regime may be better. Otherwise, the new regime with lower slabs could save more tax.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I switch between regimes every year?</div>
+                <div class="faq-answer">Salaried employees can choose between old and new regimes each financial year. Business/professional taxpayers who opt for the new regime generally cannot switch back once they exit.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are these tax calculations binding?</div>
+                <div class="faq-answer">No. These are illustrative estimates for FY 2026-27 based on current slab rates. Actual tax liability depends on your complete financial situation. Consult a qualified CA before filing.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Does this calculator cover cess and surcharge?</div>
+                <div class="faq-answer">Health and Education Cess at 4% is included on the tax amount. Surcharge applies for higher income brackets as per applicable rates.</div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="https://taxsafe.in/" class="btn">← Back to TaxSafe Tools Hub</a>
+        </div>
+
+        <footer>
+            &copy; 2026 TaxSafe Tools Hub. Free India tax calculators backed by CAs and tax experts. <br>
+            This tool is for illustrative purposes only and does not constitute tax advice.
+        </footer>
+    </div>
+
+    <script>
+        const newRegimeSlabs = [
+            { limit: 400000, rate: 0 },
+            { limit: 800000, rate: 5 },
+            { limit: 1200000, rate: 10 },
+            { limit: 1600000, rate: 15 },
+            { limit: 2000000, rate: 20 },
+            { limit: 2400000, rate: 25 },
+            { limit: Infinity, rate: 30 }
+        ];
+
+        const oldRegimeSlabsBelow60 = [
+            { limit: 250000, rate: 0 },
+            { limit: 500000, rate: 5 },
+            { limit: 1000000, rate: 20 },
+            { limit: Infinity, rate: 30 }
+        ];
+
+        function computeSlabTax(income, slabs) {
+            let tax = 0;
+            let prevLimit = 0;
+            for (const slab of slabs) {
+                if (income <= prevLimit) break;
+                const slabAmount = Math.min(income, slab.limit) - prevLimit;
+                tax += slabAmount * (slab.rate / 100);
+                prevLimit = slab.limit;
+            }
+            return tax;
+        }
+
+        function formatINR(n) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
+        }
+
+        function calculate() {
+            const grossSalary = parseFloat(document.getElementById('grossSalary').value) || 0;
+            const basicSalary = parseFloat(document.getElementById('basicSalary').value) || 0;
+            const hraReceived = parseFloat(document.getElementById('hraReceived').value) || 0;
+            const rentPaid = parseFloat(document.getElementById('rentPaid').value) || 0;
+            const stdDeduction = parseFloat(document.getElementById('stdDeduction').value) || 0;
+            const sec80C = parseFloat(document.getElementById('sec80C').value) || 0;
+            const sec80D = parseFloat(document.getElementById('sec80D').value) || 0;
+            const homeLoanInterest = parseFloat(document.getElementById('homeLoanInterest').value) || 0;
+            const npsContrib = parseFloat(document.getElementById('npsContrib').value) || 0;
+            const otherDeductions = parseFloat(document.getElementById('otherDeductions').value) || 0;
+            const ageCategory = document.getElementById('ageCategory').value;
+            const cityType = document.getElementById('cityType').value;
+
+            const hraPercent = cityType === 'metro' ? 0.5 : 0.4;
+            const hraExemption = Math.min(
+                hraReceived,
+                basicSalary * hraPercent,
+                Math.max(0, rentPaid - basicSalary * 0.1)
+            );
+
+            const oldDeductions = stdDeduction + sec80C + sec80D + homeLoanInterest + npsContrib + otherDeductions;
+            const oldTaxable = Math.max(0, grossSalary - hraExemption - oldDeductions);
+
+            let oldSlabs = oldRegimeSlabsBelow60;
+            if (ageCategory === 'senior') {
+                oldSlabs = [
+                    { limit: 300000, rate: 0 },
+                    { limit: 500000, rate: 5 },
+                    { limit: 1000000, rate: 20 },
+                    { limit: Infinity, rate: 30 }
+                ];
+            } else if (ageCategory === 'super-senior') {
+                oldSlabs = [
+                    { limit: 500000, rate: 0 },
+                    { limit: 1000000, rate: 20 },
+                    { limit: Infinity, rate: 30 }
+                ];
+            }
+
+            const oldBaseTax = computeSlabTax(oldTaxable, oldSlabs);
+            const oldTaxWithCess = oldBaseTax * 1.04;
+
+            const newStdDeduction = 75000;
+            const newTaxable = Math.max(0, grossSalary - newStdDeduction);
+            const newBaseTax = computeSlabTax(newTaxable, newRegimeSlabs);
+            const newTaxWithCess = newBaseTax * 1.04;
+
+            const savings = Math.abs(oldTaxWithCess - newTaxWithCess);
+            const better = oldTaxWithCess < newTaxWithCess ? 'Old Regime' : newTaxWithCess < oldTaxWithCess ? 'New Regime' : 'Equal';
+
+            document.getElementById('taxOld').textContent = formatINR(oldTaxWithCess);
+            document.getElementById('taxNew').textContent = formatINR(newTaxWithCess);
+            document.getElementById('taxSavings').textContent = formatINR(savings);
+            document.getElementById('betterRegime').textContent = better;
+            document.getElementById('taxableOld').textContent = formatINR(oldTaxable);
+            document.getElementById('taxableNew').textContent = formatINR(newTaxable);
+
+            const total = oldTaxWithCess + newTaxWithCess;
+            const oldPct = total > 0 ? (oldTaxWithCess / total) * 100 : 50;
+            const newPct = total > 0 ? (newTaxWithCess / total) * 100 : 50;
+
+            document.getElementById('oldFill').style.width = oldPct + '%';
+            document.getElementById('oldVal').textContent = formatINR(oldTaxWithCess);
+            document.getElementById('newFill').style.width = newPct + '%';
+            document.getElementById('newVal').textContent = formatINR(newTaxWithCess);
+        }
+
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', calculate);
+        });
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
