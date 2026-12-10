@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 44ADA Freelancer & Consultant Tax Savings Calculator (India FY 2026-27)</title>
+    <meta name="description" content="Calculate presumptive taxation under Section 44ADA for freelancers and consultants in India. Free instant calculator for FY 2026-27.">
+    <meta name="keywords" content="Section 44ADA calculator, freelancer tax calculator India, presumptive taxation, consultant tax savings, India tax calculator FY 2026-27">
+    <link rel="canonical" href="https://taxsafe.in/tools/india/section-44ada-freelancer-tax-calculator/">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #12455b;
+            --accent: #2ecc71;
+            --accent-dark: #27ae60;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text);
+            background: var(--bg-alt);
+            line-height: 1.6;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        header p { opacity: 0.9; font-size: 0.95rem; }
+        .calculator-card {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .input-group input,
+        .input-group select {
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .input-group .unit {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .results-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+        .results-card h2 { font-size: 1.25rem; margin-bottom: 20px; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .result-item .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .result-item .value { font-size: 1.75rem; font-weight: 700; display: block; }
+        .result-item .value.presumptive { color: #fbbf24; }
+        .result-item .value.taxable { color: var(--accent); }
+        .result-item .value.tax { color: #feb2b2; }
+        .result-item .value.payable { color: #ffffff; }
+        .breakdown-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0 12px;
+        }
+        .breakdown-bar {
+            background: rgba(255,255,255,0.15);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        .breakdown-fill.receipts { background: #fbbf24; }
+        .breakdown-fill.presumptive { background: var(--accent); }
+        .breakdown-fill.tax { background: #feb2b2; }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .breakdown-row .label { color: rgba(255,255,255,0.85); }
+        .breakdown-row .value { color: #fff; font-weight: 600; }
+        .methodology {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .methodology h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 16px; }
+        .methodology p { margin-bottom: 14px; color: var(--text-light); }
+        .methodology ul { margin-left: 20px; margin-bottom: 14px; }
+        .methodology ul li { margin-bottom: 6px; color: var(--text-light); }
+        .formula {
+            background: var(--bg-alt);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 0.9rem;
+            font-family: "Courier New", monospace;
+        }
+        .faqs {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .faqs h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 20px; }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item:hover { background: var(--bg-alt); }
+        .faq-question {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            display: none;
+            margin-top: 8px;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .disclaimer {
+            background: var(--bg-alt);
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-left: 4px solid var(--warning);
+            margin-top: 24px;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 8px;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn.whatsapp {
+            background: #25d366;
+        }
+        .btn.whatsapp:hover { background: #1ebe5f; }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 16px; }
+            .calculator-card, .results-card, .methodology, .faqs { padding: 20px; }
+            .input-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.25rem; }
+            .btn { display: block; margin: 10px 0; width: 100%; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Section 44ADA Freelancer & Consultant Tax Savings Calculator",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "author": {
+            "@type": "Organization",
+            "name": "TaxSafe"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TaxSafe",
+            "url": "https://taxsafe.in"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "description": "Free Section 44ADA presumptive taxation calculator for Indian freelancers and consultants for FY 2026-27."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is Section 44ADA presumptive taxation?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Section 44ADA allows resident professionals (freelancers, consultants) with gross receipts up to ₹75 lakh to declare 50% of receipts as presumptive income, without maintaining detailed books of accounts." }
+            },
+            {
+                "@type": "Question",
+                "name": "Who can opt for Section 44ADA?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Resident individuals, HUFs, and partnership firms (excluding LLPs) engaged in specified professions with gross receipts not exceeding ₹75 lakh in a financial year can opt for Section 44ADA." }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the presumptive income rate under 44ADA?",
+                "acceptedAnswer": { "@type": "Answer", "text": "50% of gross receipts are deemed as income if received through digital modes; 44% if received in cash. Deductions under sections 80C, 80D, etc. can still be claimed." }}
+            {
+                "@type": "Question",
+                "name": "Are these estimates binding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Indicative estimate only; consult a TaxSafe Chartered Accountant for filing. Actual tax liability depends on your complete financial situation." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does this reference any specific brand?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. This calculator is brand-agnostic and trademark-safe. It works for any freelancer or consultant without referencing specific vendors or trademarks." }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Section 44ADA Freelancer & Consultant Tax Calculator</h1>
+            <p>Presumptive taxation under Section 44ADA · India FY 2026-27 · AY 2027-28</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="section-title">💰 Income & Deduction Inputs</div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Gross Professional Receipts</label>
+                    <input type="number" id="grossReceipts" value="1500000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Receipts Mode</label>
+                    <select id="receiptsMode" style="padding:10px 12px; border:2px solid var(--border); border-radius:6px; font-size:1rem; background:#fff;">
+                        <option value="digital">Digital (50% presumptive)</option>
+                        <option value="cash">Cash (44% presumptive)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Section 80C Investments</label>
+                    <input type="number" id="sec80C" value="150000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Section 80D Medical Insurance</label>
+                    <input type="number" id="sec80D" value="25000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Section 80CCD NPS Contribution</label>
+                    <input type="number" id="sec80CCD" value="50000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Home Loan Interest</label>
+                    <input type="number" id="homeLoanInterest" value="200000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Other Deductions</label>
+                    <input type="number" id="otherDeductions" value="0" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Advance Tax Paid</label>
+                    <input type="number" id="advanceTax" value="30000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>TDS Deducted</label>
+                    <input type="number" id="tdsDeducted" value="15000" min="0">
+                    <div class="unit">₹ per year</div>
+                </div>
+                <div class="input-group">
+                    <label>Age Category</label>
+                    <select id="ageCategory" style="padding:10px 12px; border:2px solid var(--border); border-radius:6px; font-size:1rem; background:#fff;">
+                        <option value="below60">Below 60 years</option>
+                        <option value="senior">60–80 years (Senior)</option>
+                        <option value="super-senior">Above 80 years (Super Senior)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-card">
+            <h2>📊 Tax Results under Section 44ADA</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="label">Presumptive Income</div>
+                    <span class="value presumptive" id="presumptiveIncome">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Taxable Income</div>
+                    <span class="value taxable" id="taxableIncome">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Tax Liability</div>
+                    <span class="value tax" id="taxLiability">₹0</span>
+                </div>
+                <div class="result-item">
+                    <div class="label">Tax Payable / Refund</div>
+                    <span class="value payable" id="taxPayable">₹0</span>
+                </div>
+            </div>
+
+            <div class="breakdown-title">Income Breakdown</div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill receipts" id="receiptsFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Gross Receipts</span>
+                <span class="value" id="receiptsVal">₹0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill presumptive" id="presumptiveFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Presumptive Income (50%/44%)</span>
+                <span class="value" id="presumptiveVal">₹0</span>
+            </div>
+            <div class="breakdown-bar">
+                <div class="breakdown-fill tax" id="taxFill" style="width: 0%"></div>
+            </div>
+            <div class="breakdown-row">
+                <span class="label">Tax Liability</span>
+                <span class="value" id="taxVal">₹0</span>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> Indicative estimate only; consult a TaxSafe Chartered Accountant for filing. Actual tax liability depends on your complete financial situation and applicable tax laws.
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h2>📚 Methodology</h2>
+            <p>This calculator estimates tax liability under Section 44ADA presumptive taxation for India FY 2026-27 (AY 2027-28).</p>
+            <ul>
+                <li><strong>Presumptive Income:</strong> 50% of gross receipts if received through digital modes; 44% if received in cash.</li>
+                <li><strong>Eligible Receipts Limit:</strong> Gross receipts up to ₹75 lakh qualify for Section 44ADA.</li>
+                <li><strong>Taxable Income:</strong> Presumptive income minus deductions under 80C, 80D, 80CCD, home loan interest, and other eligible deductions.</li>
+                <li><strong>Tax Calculation:</strong> Tax computed on taxable income using applicable slab rates based on age category, plus 4% Health and Education Cess.</li>
+                <li><strong>Tax Payable:</strong> Tax liability minus advance tax paid and TDS deducted. Positive = amount payable; Negative = refund due.</li>
+                <li><strong>No Book Maintenance:</strong> Under 44ADA, you are not required to maintain detailed books of accounts or get accounts audited solely for this purpose.</li>
+            </ul>
+            <div class="formula">
+Presumptive Income = Gross Receipts × 50% (digital) or 44% (cash)<br>
+Taxable Income = Presumptive Income − Eligible Deductions<br>
+Tax Payable = Tax on Taxable Income + 4% Cess − Advance Tax − TDS
+            </div>
+        </div>
+
+        <div class="faqs">
+            <h2>❓ Buyer FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is Section 44ADA presumptive taxation?</div>
+                <div class="faq-answer">Section 44ADA allows resident professionals (freelancers, consultants) with gross receipts up to ₹75 lakh to declare 50% of receipts as presumptive income, without maintaining detailed books of accounts.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Who can opt for Section 44ADA?</div>
+                <div class="faq-answer">Resident individuals, HUFs, and partnership firms (excluding LLPs) engaged in specified professions with gross receipts not exceeding ₹75 lakh in a financial year can opt for Section 44ADA.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What is the presumptive income rate under 44ADA?</div>
+                <div class="faq-answer">50% of gross receipts are deemed as income if received through digital modes; 44% if received in cash. Deductions under sections 80C, 80D, etc. can still be claimed.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are these estimates binding?</div>
+                <div class="faq-answer">No. Indicative estimate only; consult a TaxSafe Chartered Accountant for filing. Actual tax liability depends on your complete financial situation.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Does this reference any specific brand?</div>
+                <div class="faq-answer">No. This calculator is brand-agnostic and trademark-safe. It works for any freelancer or consultant without referencing specific vendors or trademarks.</div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="https://wa.me/919999999999?text=Hi TaxSafe, I need help with my Section 44ADA tax filing" class="btn whatsapp">💬 Chat with TaxSafe CA on WhatsApp</a>
+            <a href="https://taxsafe.in/contact" class="btn">📞 Contact TaxSafe</a>
+            <a href="https://taxsafe.in/" class="btn">← Back to TaxSafe Tools Hub</a>
+        </div>
+
+        <footer>
+            &copy; 2026 TaxSafe Tools Hub. Free India tax calculators backed by CAs and tax experts. <br>
+            This tool is for illustrative purposes only and does not constitute tax advice.
+        </footer>
+    </div>
+
+    <script>
+        const oldRegimeSlabsBelow60 = [
+            { limit: 250000, rate: 0 },
+            { limit: 500000, rate: 5 },
+            { limit: 1000000, rate: 20 },
+            { limit: Infinity, rate: 30 }
+        ];
+        const oldRegimeSlabsSenior = [
+            { limit: 300000, rate: 0 },
+            { limit: 500000, rate: 5 },
+            { limit: 1000000, rate: 20 },
+            { limit: Infinity, rate: 30 }
+        ];
+        const oldRegimeSlabsSuperSenior = [
+            { limit: 500000, rate: 0 },
+            { limit: 1000000, rate: 20 },
+            { limit: Infinity, rate: 30 }
+        ];
+
+        function computeSlabTax(income, slabs) {
+            let tax = 0;
+            let prevLimit = 0;
+            for (const slab of slabs) {
+                if (income <= prevLimit) break;
+                const slabAmount = Math.min(income, slab.limit) - prevLimit;
+                tax += slabAmount * (slab.rate / 100);
+                prevLimit = slab.limit;
+            }
+            return tax;
+        }
+
+        function formatINR(n) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
+        }
+
+        function calculate() {
+            const grossReceipts = parseFloat(document.getElementById('grossReceipts').value) || 0;
+            const receiptsMode = document.getElementById('receiptsMode').value;
+            const sec80C = parseFloat(document.getElementById('sec80C').value) || 0;
+            const sec80D = parseFloat(document.getElementById('sec80D').value) || 0;
+            const sec80CCD = parseFloat(document.getElementById('sec80CCD').value) || 0;
+            const homeLoanInterest = parseFloat(document.getElementById('homeLoanInterest').value) || 0;
+            const otherDeductions = parseFloat(document.getElementById('otherDeductions').value) || 0;
+            const advanceTax = parseFloat(document.getElementById('advanceTax').value) || 0;
+            const tdsDeducted = parseFloat(document.getElementById('tdsDeducted').value) || 0;
+            const ageCategory = document.getElementById('ageCategory').value;
+
+            const presumptiveRate = receiptsMode === 'digital' ? 0.50 : 0.44;
+            const presumptiveIncome = grossReceipts * presumptiveRate;
+
+            const totalDeductions = sec80C + sec80D + sec80CCD + homeLoanInterest + otherDeductions;
+            const taxableIncome = Math.max(0, presumptiveIncome - totalDeductions);
+
+            let slabs = oldRegimeSlabsBelow60;
+            if (ageCategory === 'senior') slabs = oldRegimeSlabsSenior;
+            else if (ageCategory === 'super-senior') slabs = oldRegimeSlabsSuperSenior;
+
+            const baseTax = computeSlabTax(taxableIncome, slabs);
+            const taxWithCess = baseTax * 1.04;
+            const taxPayable = Math.max(0, taxWithCess - advanceTax - tdsDeducted);
+            const refundDue = Math.max(0, advanceTax + tdsDeducted - taxWithCess);
+
+            document.getElementById('presumptiveIncome').textContent = formatINR(presumptiveIncome);
+            document.getElementById('taxableIncome').textContent = formatINR(taxableIncome);
+            document.getElementById('taxLiability').textContent = formatINR(taxWithCess);
+            document.getElementById('taxPayable').textContent = taxPayable > 0 ? '₹' + taxPayable.toLocaleString('en-IN') + ' payable' : refundDue > 0 ? '₹' + refundDue.toLocaleString('en-IN') + ' refund' : '₹0';
+
+            const total = grossReceipts + presumptiveIncome + taxWithCess;
+            const receiptsPct = total > 0 ? (grossReceipts / total) * 100 : 33;
+            const presumptivePct = total > 0 ? (presumptiveIncome / total) * 100 : 33;
+            const taxPct = total > 0 ? (taxWithCess / total) * 100 : 33;
+
+            document.getElementById('receiptsFill').style.width = receiptsPct + '%';
+            document.getElementById('receiptsVal').textContent = formatINR(grossReceipts);
+            document.getElementById('presumptiveFill').style.width = presumptivePct + '%';
+            document.getElementById('presumptiveVal').textContent = formatINR(presumptiveIncome);
+            document.getElementById('taxFill').style.width = taxPct + '%';
+            document.getElementById('taxVal').textContent = formatINR(taxWithCess);
+        }
+
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', calculate);
+        });
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
